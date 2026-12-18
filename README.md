@@ -146,6 +146,56 @@ ogrinfo -ro /tmp/migisdb.mv.db
 bash tests/smoke_test.sh
 ```
 
+## QGIS plugin
+
+The H2GIS plugin for QGIS (`qgis-plugin/`, QGIS 3.22 or later) is the easiest
+way to use H2GIS databases in QGIS. Install `h2gis-qgis-plugin.zip` of a
+release with *Plugins > Manage and Install Plugins > Install from ZIP*. The
+plugin then:
+
+- downloads and installs the driver of its release for the GDAL version of
+  QGIS, in the QGIS profile (a message offers it at the first start, or
+  *Database > H2GIS > Install or Update the H2GIS Driver*), and loads it at
+  each start;
+- adds *Layer > Create Layer > New H2GIS Layer…*, like the GeoPackage one: a
+  table (name, geometry type, CRS, fields) in a new or existing database,
+  with its user and password, added to the project;
+- adds an *H2GIS* entry to the Browser: the databases (connections, whose
+  passwords are kept in the authentication database of QGIS), their tables
+  and the columns of the tables, with context menus: new database, add an
+  existing database, *Execute SQL…* (an SQL editor, the result as a table or
+  loaded as a layer), *Show in Files*, *File Properties…* (size, dates, H2
+  and H2GIS versions, tables), database account, new table, delete a table,
+  add a column, delete a column. Layers dropped on a database are copied
+  into it;
+- adds *Export to H2GIS…* to the context menu of the vector layers, and the
+  Processing algorithm *H2GIS > Export layers to an H2GIS database*.
+
+*Database Account…* sets the user, the password and the open options of a
+database: *Share the database with other programs* (`AUTO_SERVER`, on by
+default: other programs using `AUTO_SERVER` too can open the database while
+QGIS has it open, and the others are refused), the schemas listed (`SCHEMA`)
+and the tables without geometry (`LIST_ALL_TABLES`). They are used by the
+Browser, the dialogs and the layers.
+
+The password of a database protected by one is written in the source of its
+layers, so in the projects that use them.
+
+To build the zip of a branch: `python3 qgis-plugin/build.py` (`dist/`).
+
+The plugin follows the language of QGIS: its texts are translated in
+`qgis-plugin/h2gis/i18n/h2gis_<language>.ts` (French for now). After a change
+of the texts of the code, or to add a language (`de`, `es`...):
+
+```sh
+python3 qgis-plugin/translations.py update [de]   # the texts of the code -> the .ts files
+# translate the .ts files (Qt Linguist, or a text editor), then:
+python3 qgis-plugin/translations.py compile       # .ts -> .qm (Qt lrelease)
+```
+
+Commit the `.ts` and `.qm` files. `build.py` compiles them again when
+`lrelease` is installed.
+
 ## Auto install
 
 GDAL loads the plugins of the directories listed in `GDAL_DRIVER_PATH`. The
