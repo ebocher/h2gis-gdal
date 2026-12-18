@@ -161,19 +161,24 @@ QGIS lists the plugin and offers its updates:
    plugins*, as a pre-release is experimental);
 2. *All* tab: search *H2GIS*, *Install Plugin*.
 
-Without the repository, install the zip with *Install from ZIP* (no updates message).
-The plugin :
+Without the repository, install the zip with *Install from ZIP* (no updates).
+The plugin then:
 
 - downloads and installs the driver of its release for the GDAL version of
   QGIS, in the QGIS profile (a message offers it at the first start, or
   *Database > H2GIS > Install or Update the H2GIS Driver*), and loads it at
   each start;
-- adds *Layer > Create Layer > New H2GIS Layer…*,
+- adds *Layer > Create Layer > New H2GIS Layer…*, like the GeoPackage one: a
+  table (name, geometry type, CRS, fields) in a new or existing database,
+  with its user and password, added to the project;
 - adds an *H2GIS* entry to the Browser: the databases (connections, whose
   passwords are kept in the authentication database of QGIS), their tables
   and the columns of the tables, with context menus: new database, add an
-  existing database, *Execute SQL…* (an SQL editor, the result as a table or
-  loaded as a layer), *Show in Files*, *File Properties…* (size, dates, H2
+  existing database, *Execute SQL…* (the *H2GIS — SQL* panel: the database,
+  an SQL editor with line numbers, scripts opened from and saved to .sql
+  files, the result as a table; a script runs in a task of QGIS, its
+  running statement marked in the editor, and *Stop* cancels it; tables and
+  columns dragged from the Browser give their names to the editor), *Show in Files*, *File Properties…* (size, dates, H2
   and H2GIS versions, tables), database account, new table, delete a table,
   add a column, delete a column. Layers dropped on a database are copied
   into it;

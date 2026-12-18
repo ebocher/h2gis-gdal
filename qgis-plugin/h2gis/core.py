@@ -353,64 +353,109 @@ def _value(feature, i):
     return feature.GetField(i)
 
 
+class Session:
+    """
+    One connection to a database for the statements of a script, in their
+    order (a SET is kept for the next ones). id is the H2 session of the
+    connection, to stop its statement from another one with cancel_session().
+    """
+
+    def __init__(self, path, user=DEFAULT_USER, password="", *, extra=()):
+        self.ds = open_database(path, user, password, update=True, extra=extra)
+        self.id = None
+        try:
+            result = self.ds.ExecuteSQL("SELECT SESSION_ID() AS ID")
+            if result is not None:
+                try:
+                    self.id = int(result.GetNextFeature().GetField(0))
+                finally:
+                    self.ds.ReleaseResultSet(result)
+        except (RuntimeError, AttributeError, TypeError, ValueError):
+            pass
+
+    def execute(self, sql, limit=1000):
+        """
+        Run one SQL statement. A query gives {"columns": [...], "rows": [[...]],
+        "more": True if it has more rows than the limit, "geometry": True if it
+        has a geometry column}; another statement (CREATE, UPDATE...) gives None.
+        Geometries are given as WKT.
+        """
+        sql = sql.strip().rstrip(";").strip()
+        if not sql:
+            raise H2GISError(tr("No SQL statement"))
+        ds = self.ds
+        with _Errors() as errors:
+            try:
+                result = ds.ExecuteSQL(sql)
+            except RuntimeError as error:
+                raise H2GISError(errors.text() if errors.messages else str(error)) from error
+            if errors.messages:
+                if result is not None:
+                    ds.ReleaseResultSet(result)
+                raise H2GISError(errors.text())
+        if result is None:
+            return None
+        try:
+            definition = result.GetLayerDefn()
+            fields = definition.GetFieldCount()
+            geometries = definition.GetGeomFieldCount()
+            columns = [definition.GetFieldDefn(i).GetName() for i in range(fields)]
+            columns += [definition.GetGeomFieldDefn(i).GetName() or "GEOMETRY" for i in range(geometries)]
+            fid = result.GetFIDColumn()
+            if fid and fid not in columns:
+                columns.insert(0, fid)
+            rows, more = [], False
+            for feature in result:
+                if len(rows) >= limit:
+                    more = True
+                    break
+                row = [_value(feature, i) for i in range(fields)]
+                for i in range(geometries):
+                    geometry = feature.GetGeomFieldRef(i)
+                    row.append(geometry.ExportToWkt() if geometry is not None else None)
+                if fid and columns[0] == fid:
+                    row.insert(0, feature.GetFID())
+                rows.append(row)
+            return {"columns": columns, "rows": rows, "more": more, "geometry": geometries > 0}
+        finally:
+            ds.ReleaseResultSet(result)
+
+    def close(self):
+        self.ds = None
+
+
 def execute_sql(path, sql, user=DEFAULT_USER, password="", limit=1000, *, extra=()):
+    """Run one SQL statement on its own connection (see Session.execute)."""
+    session = Session(path, user, password, extra=extra)
+    try:
+        return session.execute(sql, limit)
+    finally:
+        session.close()
+
+
+def cancel_session(path, session_id, user=DEFAULT_USER, password="", *, extra=()):
     """
-    Run one SQL statement. A query gives {"columns": [...], "rows": [[...]],
-    "more": True if it has more rows than the limit, "geometry": True if it
-    has a geometry column}; another statement (CREATE, UPDATE...) gives None.
-    Geometries are given as WKT.
+    Stop the statement running in a session of the database (H2 CANCEL_SESSION,
+    which needs the rights of an administrator). True if it was stopped.
     """
-    sql = sql.strip().rstrip(";").strip()
-    if not sql:
-        raise H2GISError(tr("No SQL statement"))
     ds = open_database(path, user, password, update=True, extra=extra)
     with _Errors() as errors:
         try:
-            result = ds.ExecuteSQL(sql)
+            result = ds.ExecuteSQL(f"SELECT CANCEL_SESSION({int(session_id)}) AS C")
         except RuntimeError as error:
             raise H2GISError(errors.text() if errors.messages else str(error)) from error
-        if errors.messages:
-            if result is not None:
-                ds.ReleaseResultSet(result)
+        if result is None:
             raise H2GISError(errors.text())
-    if result is None:
-        ds = None
-        return None
     try:
-        definition = result.GetLayerDefn()
-        fields = definition.GetFieldCount()
-        geometries = definition.GetGeomFieldCount()
-        columns = [definition.GetFieldDefn(i).GetName() for i in range(fields)]
-        columns += [definition.GetGeomFieldDefn(i).GetName() or "GEOMETRY" for i in range(geometries)]
-        fid = result.GetFIDColumn()
-        if fid and fid not in columns:
-            columns.insert(0, fid)
-        rows, more = [], False
-        for feature in result:
-            if len(rows) >= limit:
-                more = True
-                break
-            row = [_value(feature, i) for i in range(fields)]
-            for i in range(geometries):
-                geometry = feature.GetGeomFieldRef(i)
-                row.append(geometry.ExportToWkt() if geometry is not None else None)
-            if fid and columns[0] == fid:
-                row.insert(0, feature.GetFID())
-            rows.append(row)
-        return {"columns": columns, "rows": rows, "more": more, "geometry": geometries > 0}
+        feature = result.GetNextFeature()
+        return bool(feature.GetField(0)) if feature is not None else False
     finally:
         ds.ReleaseResultSet(result)
-        ds = None
 
 
-def query_layer_uri(path, sql, user=DEFAULT_USER, password="", *, extra=()):
-    """URI of a layer of the ogr provider from a SELECT query."""
-    sql = sql.strip().rstrip(";").strip()
-    options = list(extra)
-    if (user or DEFAULT_USER) != DEFAULT_USER or password:
-        options = open_options(user, password) + options
-    uri = path + "".join(f"|option:{o}" for o in options)
-    return f"{uri}|subset={sql}"
+def is_canceled(error):
+    """True for the error of a statement stopped by cancel_session()."""
+    return "canceled" in str(error).lower() or "90107" in str(error) or "57014" in str(error)
 
 
 def database_info(path, user=DEFAULT_USER, password="", *, extra=()):

@@ -1,5 +1,5 @@
 """
-The H2GIS entry of the QGIS Browser. It offers : the saved
+The H2GIS entry of the QGIS Browser, like the GeoPackage one: the saved
 databases (connections), their tables, a context menu (new database, new
 table, delete a table, connection settings) and the import of the layers
 dropped on a database.
@@ -48,7 +48,7 @@ from qgis.PyQt.QtWidgets import (
 
 from . import core
 from .i18n import N_, tr
-from .sql_dialog import SqlDialog
+from .sql_dialog import SqlDock
 
 ICON = os.path.join(os.path.dirname(__file__), "icon.png")
 ROOT_PATH = "h2gis:"
@@ -202,6 +202,22 @@ class ColumnItem(QgsDataItem):
         # No parent: QGIS sets it when it adds the children of createChildren()
         super().__init__(_custom_type(), None, label, path, PROVIDER_KEY)
         self.setState(_populated())
+
+    # Dragged to the SQL panel, it gives the name of the column
+
+    def hasDragEnabled(self):
+        return True
+
+    def mimeUri(self):
+        uri = QgsMimeDataUtils.Uri()
+        uri.layerType = "custom"
+        uri.providerKey = PROVIDER_KEY
+        uri.name = self.path().rsplit("/", 1)[-1].split(":", 1)[-1]
+        uri.uri = self.path()
+        return uri
+
+    def mimeUris(self):
+        return [self.mimeUri()]
 
 
 class TableItem(QgsLayerItem):
@@ -415,9 +431,12 @@ class GuiProvider(QgsDataItemGuiProvider):
         super().__init__()
         self.plugin = plugin
         self.tasks = []
+        self.dock = None  # the SQL panel
 
     def refresh(self, connection=None):
         refresh_browser(self.plugin.iface, connection)
+        if connection is None and self.dock is not None and not sip.isdeleted(self.dock):
+            self.dock.panel.reload_connections()  # a connection added, removed or renamed
 
     def name(self):
         return "H2GIS"
@@ -536,13 +555,28 @@ class GuiProvider(QgsDataItemGuiProvider):
         self.refresh(name)
 
     def execute_sql(self, name, sql=""):
-        connection = core.connection(name)
-        if connection is None:
-            return
-        dialog = SqlDialog(self._parent(), connection, sql, on_changed=lambda: self.refresh(name))
-        dialog.setAttribute(Qt.WA_DeleteOnClose)
-        dialog.show()
-        self.dialogs = [d for d in getattr(self, "dialogs", []) if not sip.isdeleted(d)] + [dialog]
+        """The SQL panel (made, or shown again) on a database, with a query added."""
+        if self.dock is None or sip.isdeleted(self.dock):
+            self.dock = SqlDock(name, sql, on_changed=self.refresh, parent=self.plugin.iface.mainWindow())
+            self.dock.destroyed.connect(self._dock_destroyed)
+            self.plugin.iface.addDockWidget(Qt.BottomDockWidgetArea, self.dock)
+        else:
+            self.dock.panel.select_connection(name)
+            if sql:
+                self.dock.panel.add_sql(sql)
+        self.dock.show()
+        self.dock.raise_()
+
+    def _dock_destroyed(self, *args):
+        self.dock = None
+
+    def close_docks(self):
+        if self.dock is not None and not sip.isdeleted(self.dock):
+            self.dock.panel.stop()  # a running script
+            self.dock.panel.task = None
+            self.plugin.iface.removeDockWidget(self.dock)
+            self.dock.deleteLater()
+        self.dock = None
 
     def show_in_files(self, name):
         connection = core.connection(name)
