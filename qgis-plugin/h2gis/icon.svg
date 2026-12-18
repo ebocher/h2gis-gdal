@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <ellipse cx="16" cy="7" rx="11" ry="4" fill="#3b7fc4"/>
-  <path d="M5 7v18c0 2.2 4.9 4 11 4s11-1.8 11-4V7c0 2.2-4.9 4-11 4S5 9.2 5 7z" fill="#2a6099"/>
-  <ellipse cx="16" cy="7" rx="11" ry="4" fill="#6fa8dc"/>
-  <text x="16" y="23" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold"
-        fill="#ffffff" text-anchor="middle">H2</text>
-</svg>
