@@ -1,5 +1,5 @@
 """
-The H2GIS entry of the QGIS Browser. Offer :  the saved
+The H2GIS entry of the QGIS Browser. It offers : the saved
 databases (connections), their tables, a context menu (new database, new
 table, delete a table, connection settings) and the import of the layers
 dropped on a database.

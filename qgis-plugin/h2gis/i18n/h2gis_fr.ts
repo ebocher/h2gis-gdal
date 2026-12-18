@@ -56,7 +56,7 @@
         <message>
             <location filename="../browser.py" line="242" />
             <source>Key of the table (FID)</source>
-            <translation>Identifiant de la table (FID)</translation>
+            <translation>Clé de la table (FID)</translation>
         </message>
         <message>
             <location filename="../browser.py" line="247" />
@@ -66,12 +66,12 @@
         <message>
             <location filename="../browser.py" line="291" />
             <source>H2GIS Database Account</source>
-            <translation>Connexion à la base H2GIS</translation>
+            <translation>Compte de la base H2GIS</translation>
         </message>
         <message>
             <location filename="../browser.py" line="294" />
             <source>Account and options of {database}</source>
-            <translation>Connexion et options de {database}</translation>
+            <translation>Compte et options de {database}</translation>
         </message>
         <message>
             <location filename="../browser.py" line="300" />
@@ -194,7 +194,7 @@
         <message>
             <location filename="../browser.py" line="449" />
             <source>Database Account…</source>
-            <translation>Connexion à la base…</translation>
+            <translation>Compte de la base…</translation>
         </message>
         <message>
             <location filename="../browser.py" line="450" />
@@ -237,7 +237,7 @@
         <message>
             <location filename="../browser.py" line="482" />
             <source>{database} does not open with the default account (sa, empty password): give its user and password.</source>
-            <translation>{database} ne s'ouvre pas avec le connexion par défaut (sa, mot de passe vide) : indiquez son utilisateur et son mot de passe.</translation>
+            <translation>{database} ne s'ouvre pas avec le compte par défaut (sa, mot de passe vide) : indiquez son utilisateur et son mot de passe.</translation>
         </message>
         <message>
             <location filename="../browser.py" line="515" />
@@ -647,7 +647,7 @@ Ses valeurs seront perdues.</translation>
         <message>
             <location filename="../new_layer_dialog.py" line="130" />
             <source>Database account</source>
-            <translation>Connexion à la base</translation>
+            <translation>Compte de la base</translation>
         </message>
         <message>
             <location filename="../new_layer_dialog.py" line="134" />

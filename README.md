@@ -149,17 +149,26 @@ bash tests/smoke_test.sh
 ## QGIS plugin
 
 The H2GIS plugin for QGIS (`qgis-plugin/`, QGIS 3.22 or later) is the easiest
-way to use H2GIS databases in QGIS. Install `h2gis-qgis-plugin.zip` of a
-release with *Plugins > Manage and Install Plugins > Install from ZIP*. The
-plugin then:
+way to use H2GIS databases in QGIS. Each release has it as
+`h2gis-qgis-plugin.zip`, and a QGIS plugin repository, `plugins.xml`, so that
+QGIS lists the plugin and offers its updates:
+
+1. *Plugins > Manage and Install Plugins > Settings*, *Plugin Repositories >
+   Add…*, with the URL
+   `https://github.com/orbisgis/h2gis-gdal/releases/latest/download/plugins.xml`
+   (the last release; for a pre-release, the URL of its own `plugins.xml`,
+   `…/releases/download/<tag>/plugins.xml`, and *Show also experimental
+   plugins*, as a pre-release is experimental);
+2. *All* tab: search *H2GIS*, *Install Plugin*.
+
+Without the repository, install the zip with *Install from ZIP* (no updates message).
+The plugin :
 
 - downloads and installs the driver of its release for the GDAL version of
   QGIS, in the QGIS profile (a message offers it at the first start, or
   *Database > H2GIS > Install or Update the H2GIS Driver*), and loads it at
   each start;
-- adds *Layer > Create Layer > New H2GIS Layer…*, like the GeoPackage one: a
-  table (name, geometry type, CRS, fields) in a new or existing database,
-  with its user and password, added to the project;
+- adds *Layer > Create Layer > New H2GIS Layer…*,
 - adds an *H2GIS* entry to the Browser: the databases (connections, whose
   passwords are kept in the authentication database of QGIS), their tables
   and the columns of the tables, with context menus: new database, add an

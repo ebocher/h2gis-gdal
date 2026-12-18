@@ -427,8 +427,14 @@ jobs:
       - name: QGIS plugin
         run: |
           # The plugin of the release installs the driver of this release
-          # (replaces the zip of the qgis-plugin job, built for "latest")
-          python3 qgis-plugin/build.py --release "$TAG" --output dist
+          # (replaces the zip of the qgis-plugin job, built for "latest"), and
+          # plugins.xml, a QGIS plugin repository of this release (experimental
+          # for a pre-release): QGIS offers the updates of the plugin with
+          # https://github.com/<repo>/releases/latest/download/plugins.xml
+          options=()
+          if [ "$PRERELEASE" = "true" ]; then options+=(--experimental); fi
+          python3 qgis-plugin/build.py --release "$TAG" --output dist --plugins-xml \
+            --repository "$GITHUB_REPOSITORY" "${options[@]}"
       - name: Checksums
         run: |
           cd dist
