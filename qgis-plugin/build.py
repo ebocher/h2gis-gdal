@@ -5,7 +5,8 @@ plugins.qgis.org).
     python qgis-plugin/build.py [--release v1.1.0] [--output dist] [--plugins-xml [--experimental]]
 
 The zip holds the folder h2gis/ with install_h2gis_driver.py (the
-installation of the driver, shared with the script of the releases) and the
+installation of the driver, shared with the script of the releases), the
+LICENSE of h2gis-gdal (LGPL-3.0, the license of the plugin) and the
 release of h2gis-gdal whose driver the plugin installs: the given tag (the
 version of the plugin is the tag without its v), or "latest" by default (the
 most recent release, for a build of a branch).
@@ -28,6 +29,7 @@ from xml.sax.saxutils import escape
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLUGIN = os.path.join(ROOT, "qgis-plugin", "h2gis")
 INSTALLER = os.path.join(ROOT, ".github", "scripts", "install_h2gis_driver.py")
+LICENSE = os.path.join(ROOT, "LICENSE")
 
 
 def build(release, output):
@@ -53,6 +55,7 @@ def build(release, output):
                 else:
                     archive.write(path, arcname)
         archive.write(INSTALLER, "h2gis/install_h2gis_driver.py")
+        archive.write(LICENSE, "h2gis/LICENSE")
         archive.writestr("h2gis/RELEASE", release + "\n")
     print(f"{name}: version {version}, driver of the release {release}")
     return name

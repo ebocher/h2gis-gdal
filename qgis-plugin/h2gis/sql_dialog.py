@@ -14,6 +14,7 @@ This code is part of the H2GIS project, LGPL 3.0.
 
 import os
 import re
+import sys
 import time
 
 from qgis.core import Qgis, QgsApplication, QgsMessageLog, QgsMimeDataUtils, QgsSettings, QgsTask
@@ -22,7 +23,9 @@ from qgis.PyQt.Qsci import QsciScintilla
 from qgis.PyQt.QtCore import QEvent, QObject, Qt, QTimer, pyqtSignal
 from qgis.PyQt.QtGui import QColor, QIcon, QKeySequence
 from qgis.PyQt.QtWidgets import (
+    QAction,
     QAbstractItemView,
+    QApplication,
     QComboBox,
     QFileDialog,
     QFrame,
@@ -123,11 +126,16 @@ def dropped_names(mime_data):
 
 
 class NameDrop(QObject):
-    """The names of tables and columns dropped from the Browser, in the editor where they are dropped."""
+    """
+    The names of tables and columns dropped from the Browser, in the editor
+    where they are dropped. While they are dragged over it, the editor shows a
+    steady, wide cursor where they will go.
+    """
 
     def __init__(self, editor):
         super().__init__(editor)
         self.editor = editor
+        self.saved = None  # the cursor, the selection, the caret and the focus before the drag
         editor.viewport().installEventFilter(self)
 
     def _position(self, event):
@@ -135,8 +143,40 @@ class NameDrop(QObject):
         position = self.editor.SendScintilla(QsciScintilla.SCI_POSITIONFROMPOINT, point.x(), point.y())
         return self.editor.lineIndexFromPosition(position)
 
+    def _start(self):
+        editor = self.editor
+        self.saved = (editor.getCursorPosition(), editor.getSelection(), editor.hasSelectedText(),
+                      editor.SendScintilla(QsciScintilla.SCI_GETCARETPERIOD),
+                      editor.SendScintilla(QsciScintilla.SCI_GETCARETWIDTH),
+                      QApplication.focusWidget())
+        editor.SendScintilla(QsciScintilla.SCI_SETCARETPERIOD, 0)  # no blink
+        editor.SendScintilla(QsciScintilla.SCI_SETCARETWIDTH, 2)
+        editor.setFocus(Qt.OtherFocusReason)  # the caret is drawn in the focused editor only
+        editor.SendScintilla(QsciScintilla.SCI_SETFOCUS, True)  # even if QGIS is not the active window
+
+    def _end(self, cancel):
+        """The caret as before; the cursor and the focus too if nothing was dropped."""
+        if self.saved is None:
+            return
+        editor = self.editor
+        (line, index), selection, selected, period, width, focus = self.saved
+        self.saved = None
+        editor.SendScintilla(QsciScintilla.SCI_SETCARETPERIOD, period)
+        editor.SendScintilla(QsciScintilla.SCI_SETCARETWIDTH, width)
+        if cancel:
+            editor.SendScintilla(QsciScintilla.SCI_SETFOCUS, editor.hasFocus())
+            if selected:
+                editor.setSelection(*selection)
+            else:
+                editor.setCursorPosition(line, index)
+            if focus is not None and focus is not editor:
+                focus.setFocus(Qt.OtherFocusReason)
+
     def eventFilter(self, watched, event):
         kind = event.type()
+        if kind == QEvent.DragLeave:
+            self._end(cancel=True)
+            return False
         if kind not in (QEvent.DragEnter, QEvent.DragMove, QEvent.Drop):
             return False
         names = dropped_names(event.mimeData())
@@ -145,8 +185,11 @@ class NameDrop(QObject):
         if self.editor.isReadOnly():  # a script running
             event.ignore()
             return True
+        if kind == QEvent.DragEnter:
+            self._start()
         line, index = self._position(event)
         if kind == QEvent.Drop:
+            self._end(cancel=False)
             text = ", ".join(names)
             self.editor.insertAt(text, line, index)
             self.editor.setCursorPosition(line, index + len(text))
@@ -161,6 +204,8 @@ class NameDrop(QObject):
 class Banner(QFrame):
     """A message under the editor (an error, a stop), with a button to close it."""
 
+    closed = pyqtSignal()
+
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setObjectName("banner")
@@ -174,9 +219,13 @@ class Banner(QFrame):
         self.close_button.setText("✕")
         self.close_button.setToolTip(tr("Close the message"))
         self.close_button.setAutoRaise(True)
-        self.close_button.clicked.connect(self.hide)
+        self.close_button.clicked.connect(self._close)
         layout.addWidget(self.close_button, 0, Qt.AlignTop)
         self.hide()
+
+    def _close(self):
+        self.hide()
+        self.closed.emit()
 
     def text(self):
         return self.label.text()
@@ -190,6 +239,68 @@ class Banner(QFrame):
                            f" border-radius: 3px; }} QLabel, QToolButton {{ color: {color}; }}")
         self.label.setText(message)
         self.show()
+
+
+def format_sql(sql):
+    """
+    SQL formatted with sqlparse (the one of QGIS, else the one of the plugin):
+    keywords in capitals, a clause by line, indented by 4 spaces, one empty
+    line between statements. Names, strings and comments are kept as they are.
+    """
+    try:
+        import sqlparse
+    except ImportError:
+        sys.path.append(os.path.join(os.path.dirname(__file__), "ext"))
+        import sqlparse
+    text = sqlparse.format(sql, reindent=True, keyword_case="upper", indent_width=4,
+                           use_space_around_operators=True)
+    text = "\n".join(line.rstrip() for line in text.split("\n"))
+    text = re.sub(r"\n{3,}", "\n\n", text).strip("\n")
+    return text + "\n" if sql.endswith("\n") else text
+
+
+class SqlEditor(QgsCodeEditorSQL):
+    """The SQL editor, with the actions of the panel in its context menu."""
+
+    def __init__(self):
+        super().__init__()
+        self.menu_actions = []
+
+    def _action_of(self, event):
+        """The action of the panel whose shortcut is the keys of the event, or None."""
+        try:
+            keys = QKeySequence(event.keyCombination())  # Qt 6
+        except AttributeError:
+            keys = QKeySequence(int(event.modifiers()) | event.key())
+        for action in self.menu_actions:
+            if action.isEnabled() and not action.shortcut().isEmpty() and action.shortcut() == keys:
+                return action
+        return None
+
+    def event(self, event):
+        # The editor takes the keys with a letter as text: the shortcuts of the
+        # actions are done here
+        if event.type() == QEvent.ShortcutOverride and self._action_of(event) is not None:
+            event.accept()
+            return True
+        return super().event(event)
+
+    def keyPressEvent(self, event):
+        action = self._action_of(event)
+        if action is not None:
+            action.trigger()
+            event.accept()
+            return
+        super().keyPressEvent(event)
+
+    def populateContextMenu(self, menu):
+        try:
+            super().populateContextMenu(menu)
+        except AttributeError:
+            pass
+        menu.addSeparator()
+        for action in self.menu_actions:
+            menu.addAction(action)
 
 
 def elapsed_text(seconds):
@@ -303,7 +414,7 @@ class SqlPanel(QWidget):
         top = QWidget()
         top_layout = QVBoxLayout(top)
         top_layout.setContentsMargins(0, 0, 0, 0)
-        self.editor = QgsCodeEditorSQL()
+        self.editor = SqlEditor()
         if hasattr(self.editor, "setLineNumbersVisible"):
             self.editor.setLineNumbersVisible(True)
         self.editor.setText(sql or QgsSettings().value(LAST_SQL, ""))
@@ -327,6 +438,7 @@ class SqlPanel(QWidget):
 
         # The error of the last run, or its stop, under the editor (hidden otherwise)
         self.error_banner = Banner()
+        self.error_banner.closed.connect(self._message_closed)
         top_layout.addWidget(self.error_banner)
 
         buttons = QHBoxLayout()
@@ -342,13 +454,23 @@ class SqlPanel(QWidget):
         self.clear_button = QPushButton(tr("Clear"))
         self.clear_button.setToolTip(tr("Clear the script"))
         self.clear_button.clicked.connect(self.editor.clear)
+        self.format_action = QAction(tr("Format SQL"), self)
+        self.format_action.setShortcut(QKeySequence("Ctrl+Shift+F"))
+        self.format_action.setShortcutContext(Qt.WidgetWithChildrenShortcut)
+        self.format_action.setToolTip(tr("Format the selected SQL, or all the script (Ctrl+Shift+F)"))
+        self.format_action.triggered.connect(self.format_sql)
+        self.addAction(self.format_action)
+        self.editor.menu_actions.append(self.format_action)
+        self.format_button = QPushButton(tr("Format"))
+        self.format_button.setToolTip(self.format_action.toolTip())
+        self.format_button.clicked.connect(self.format_action.trigger)
         self.progress = QProgressBar()
         self.progress.setTextVisible(False)
         self.progress.setMaximumWidth(160)
         self.progress.setMaximumHeight(12)
         self.progress.hide()
         self.status = QLabel()
-        for widget in (self.execute_button, self.stop_button, self.clear_button, self.progress):
+        for widget in (self.execute_button, self.stop_button, self.format_button, self.clear_button, self.progress):
             buttons.addWidget(widget)
         buttons.addWidget(self.status, 1)
         self.clock = QTimer(self)
@@ -623,7 +745,8 @@ class SqlPanel(QWidget):
         self.execute_button.setVisible(not running)
         self.stop_button.setVisible(running)
         self.progress.setVisible(running)
-        for widget in [self.database, self.clear_button, self.clear_output_button] + self.file_buttons:
+        self.format_action.setEnabled(not running)
+        for widget in [self.database, self.format_button, self.clear_button, self.clear_output_button] + self.file_buttons:
             widget.setEnabled(not running)
         self.editor.setReadOnly(running)
         self.table.setVisible(not running)
@@ -761,6 +884,43 @@ class SqlPanel(QWidget):
 
     def _show_banner(self, message, warning=False):
         self.error_banner.show_message(message, warning)
+
+    def format_sql(self):
+        """Format the selected SQL, or all the script, as one step to undo."""
+        editor = self.editor
+        if self.running or editor.isReadOnly():
+            return
+        selected = editor.hasSelectedText()
+        sql = editor.selectedText() if selected else editor.text()
+        if not sql.strip():
+            return
+        try:
+            text = format_sql(sql)
+        except Exception as error:  # sqlparse missing or failing: the script stays as it is
+            self._show_banner(tr("The SQL could not be formatted: {error}").format(error=error))
+            return
+        if text == sql:
+            return
+        line, index = editor.getSelection()[:2] if selected else editor.getCursorPosition()
+        editor.beginUndoAction()
+        if not selected:
+            editor.selectAll()
+        editor.replaceSelectedText(text)
+        editor.endUndoAction()
+        if selected:  # the formatted SQL stays selected
+            end = editor.positionFromLineIndex(line, index) + len(text.encode("utf-8"))
+            last_line, last_index = editor.lineIndexFromPosition(end)
+            editor.setSelection(line, index, last_line, last_index)
+        else:
+            editor.setCursorPosition(min(line, editor.lines() - 1), 0)
+        editor.setFocus()
+
+    def _message_closed(self):
+        """The error or the stop is dismissed: its status and its line too."""
+        if self.task is None:
+            self.status.setText("")
+            self.status.setStyleSheet("")
+        self._clear_highlight()
 
     def clear_output(self):
         """No rows, no message of the last run."""

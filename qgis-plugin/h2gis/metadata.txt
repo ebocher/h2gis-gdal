@@ -7,6 +7,7 @@ about=H2GIS databases in QGIS, with the H2GIS driver for GDAL, downloaded and in
  - Browser > H2GIS: the databases, their tables, drag and drop of layers into a database
  - Export to H2GIS... in the context menu of the layers
  - Processing > H2GIS: export layers to a database
+ License: LGPL-3.0 (see LICENSE). The SQL panel formats SQL with sqlparse (BSD 3-Clause, see ext/LICENSE-sqlparse).
 version=0.0.0
 author=OrbisGIS
 email=info@orbisgis.org
