@@ -96,6 +96,7 @@ class H2GISPlugin:
         if self.processing_provider is not None:
             QgsApplication.processingRegistry().removeProvider(self.processing_provider)
         if self.gui_provider is not None:
+            self.gui_provider.close_docks()
             QgsGui.dataItemGuiProviderRegistry().removeProvider(self.gui_provider)
         if self.item_provider is not None:
             QgsApplication.dataItemProviderRegistry().removeProvider(self.item_provider)
@@ -119,7 +120,7 @@ class H2GISPlugin:
         if not self._driver_ready():
             return
         self.dialog = NewLayerDialog(self.iface.mainWindow(), path,
-                                     on_created=lambda _: refresh_browser(self.iface))
+                                     on_created=lambda _: self.gui_provider.refresh())
         self.dialog.show()
 
     def export_layers(self):

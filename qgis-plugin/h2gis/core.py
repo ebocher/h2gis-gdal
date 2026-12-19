@@ -64,6 +64,19 @@ def layer_uri(path, table, user=DEFAULT_USER, password="", *, extra=()):
     return uri
 
 
+def query_uri(path, sql, user=DEFAULT_USER, password="", *, extra=()):
+    """
+    URI of an SQL query for the ogr provider of QGIS: a read-only layer of its
+    rows, the query run again when the layer is drawn.
+    """
+    uri = path
+    options = list(extra)
+    if (user or DEFAULT_USER) != DEFAULT_USER or password:
+        options = open_options(user, password) + options
+    uri += "".join(f"|option:{o}" for o in options)
+    return uri + "|subset=" + sql.strip().rstrip(";").strip()  # last: the query may hold |
+
+
 def table_name(name):
     """
     A table name from a layer name: letters, digits and _ ("grid_indicators —
@@ -419,6 +432,23 @@ class Session:
             return {"columns": columns, "rows": rows, "more": more, "geometry": geometries > 0}
         finally:
             ds.ReleaseResultSet(result)
+
+    def check_query(self, sql):
+        """Raise an H2GISError if the query cannot be run (no row is read)."""
+        sql = sql.strip().rstrip(";").strip()
+        self.execute(f"SELECT * FROM ({sql}) AS QGIS_LAYER LIMIT 0", limit=0)
+
+    def table(self, name):
+        """The name of a table of the database as GDAL gives it (name or NAME), or None."""
+        name = name.strip()
+        if len(name) > 1 and name[0] == name[-1] == '"':
+            name = name[1:-1].replace('""', '"')
+        for candidate in (name, name.upper()):
+            with _Errors():
+                layer = self.ds.GetLayerByName(candidate)
+            if layer is not None:
+                return layer.GetName()
+        return None
 
     def close(self):
         self.ds = None
