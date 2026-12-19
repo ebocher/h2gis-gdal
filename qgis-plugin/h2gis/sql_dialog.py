@@ -15,6 +15,7 @@ This code is part of the H2GIS project, LGPL 3.0.
 import os
 import re
 import sys
+import threading
 import time
 
 from qgis.core import Qgis, QgsApplication, QgsMessageLog, QgsMimeDataUtils, QgsSettings, QgsTask
@@ -43,7 +44,7 @@ from qgis.PyQt.QtWidgets import (
     QWidget,
 )
 
-from . import core
+from . import core, layers
 from .i18n import tr
 
 ICON = os.path.join(os.path.dirname(__file__), "icon.png")
@@ -315,9 +316,12 @@ class ScriptTask(QgsTask):
     The statements of a script, run in their order on one connection, out of
     the main thread. cancel() (the Stop button, or the task manager of QGIS)
     stops the statement running with CANCEL_SESSION, and the next ones.
+    CALL QGIS_ADD_LAYER, QGIS_REMOVE_LAYER and QGIS_ZOOM_TO (see layers.py) are checked
+    here, then done by QGIS in the main thread, the script waiting for them.
     """
 
     statement_started = pyqtSignal(int)
+    layer_call = pyqtSignal(int)  # a QGIS_..._LAYER to do in the main thread
 
     def __init__(self, connection, parts, done):
         super().__init__(tr("H2GIS — SQL on {database}").format(database=connection.name), QgsTask.CanCancel)
@@ -332,6 +336,10 @@ class ScriptTask(QgsTask):
         self.error = None  # (number, H2GISError): 0 for the connection
         self.stopped = False
         self.cancel_error = None  # CANCEL_SESSION failed: the script stops after the statement
+        self.call = None  # (function, arguments, table) of the QGIS_..._LAYER waiting
+        self.call_error = None  # its error, set in the main thread
+        self.call_done = threading.Event()
+        self.warnings = []  # (number, text) of the QGIS_... statements, shown at the end
 
     def run(self):
         try:
@@ -349,7 +357,14 @@ class ScriptTask(QgsTask):
                 self.setProgress(100.0 * (number - 1) / len(self.parts))
                 self.statement_started.emit(number)
                 try:
+                    call = layers.parse(sql)
+                    if call is not None:
+                        self._layer_call(number, session, *call)
+                        continue
                     answer = session.execute(sql, limit=LIMIT)
+                except layers.LayerCallError as error:
+                    self.error = (number, error)
+                    return False
                 except core.H2GISError as error:
                     if self.isCanceled() or core.is_canceled(error):
                         self.stopped = True
@@ -364,6 +379,18 @@ class ScriptTask(QgsTask):
             return True
         finally:
             session.close()
+
+    def _layer_call(self, number, session, function, arguments):
+        """Check a QGIS_..._LAYER, then wait for the main thread to do it."""
+        table = layers.check(session, function, arguments)
+        self.call, self.call_error = (function, arguments, table), None
+        self.call_done.clear()
+        self.layer_call.emit(number)
+        while not self.call_done.wait(0.1):
+            if self.isCanceled():
+                return
+        if self.call_error is not None:
+            raise layers.LayerCallError(self.call_error)
 
     def cancel(self):
         if not self.isCanceled() and self.session_id is not None:
@@ -725,10 +752,37 @@ class SqlPanel(QWidget):
         self.script, self.first_line, self.offset = script, first_line, offset
         self.started = time.time()
         self.task = ScriptTask(connection, parts, self._done)
+        self.task.script_dir = os.path.dirname(self.file_path) if self.file_path else None
         self.task.statement_started.connect(self._statement_started)
+        self.task.layer_call.connect(self._layer_call)
         self._set_running(True)
         self._show_progress()
         QgsApplication.taskManager().addTask(self.task)
+
+    def _layer_call(self, number):
+        """A QGIS_ADD_LAYER, QGIS_REMOVE_LAYER or QGIS_ZOOM_TO of the script running, done here."""
+        task = self.task
+        if task is None or task.call is None:
+            return
+        function, arguments, table = task.call
+        try:
+            warning = None
+            if function == layers.ADD:
+                warning = layers.add_layer(task.connection, task.account, arguments, table, task.script_dir)
+            elif function == layers.ZOOM:
+                warning = layers.zoom_to(task.connection, task.account, arguments)
+            else:
+                layers.remove_layer(arguments)
+            if warning:
+                task.warnings.append((number, warning))
+                _, _, line, _ = self._span(number, task)
+                QgsMessageLog.logMessage(tr("SQL on {database}, line {line}: {error}").format(
+                    database=task.connection.name, line=line, error=warning).split("\n")[0],
+                    "H2GIS", Qgis.Warning, notifyUser=False)
+        except Exception as error:  # an error of the statement, as an error of SQL
+            task.call_error = str(error)
+        finally:
+            task.call_done.set()
 
     def stop(self):
         """Stop the script running (the statement running is canceled)."""
@@ -829,6 +883,8 @@ class SqlPanel(QWidget):
         if task.stopped or task.isCanceled():
             self._show_stopped(task, seconds)
             return
+        if task.warnings:
+            self._show_warnings(task)
         elapsed = f"{seconds:.2f}"
         prefix = tr("{count} statements executed. ").format(count=count) if count > 1 else ""
         self.status.setStyleSheet("")
@@ -881,6 +937,16 @@ class SqlPanel(QWidget):
         self.status.setText(tr("Stopped after {elapsed}").format(elapsed=elapsed_text(seconds)))
         self.status.setStyleSheet("color: #b36b00;")
         QgsMessageLog.logMessage(message, "H2GIS", Qgis.Warning, notifyUser=False)
+
+    def _show_warnings(self, task):
+        """The warnings of the QGIS_... statements of a script, in the orange banner."""
+        lines = []
+        for number, text in task.warnings:
+            if len(task.parts) > 1:
+                _, _, line, _ = self._span(number, task)
+                text = tr("Line {line}: {warning}").format(line=line, warning=text)
+            lines.append(text)
+        self._show_banner("\n".join(lines), warning=True)
 
     def _show_banner(self, message, warning=False):
         self.error_banner.show_message(message, warning)

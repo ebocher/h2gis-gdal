@@ -56,7 +56,7 @@
         <message>
             <location filename="../browser.py" line="258" />
             <source>Key of the table (FID)</source>
-            <translation>Clé de la table (FID)</translation>
+            <translation>Identifiant de la table (FID)</translation>
         </message>
         <message>
             <location filename="../browser.py" line="263" />
@@ -66,16 +66,16 @@
         <message>
             <location filename="../browser.py" line="307" />
             <source>H2GIS Database Account</source>
-            <translation>Compte de la base H2GIS</translation>
+            <translation>Connexion à la base H2GIS</translation>
         </message>
         <message>
             <location filename="../browser.py" line="310" />
             <source>Account and options of {database}</source>
-            <translation>Compte et options de {database}</translation>
+            <translation>Connexion et options de {database}</translation>
         </message>
         <message>
             <location filename="../browser.py" line="316" />
-            <location filename="../core.py" line="490" />
+            <location filename="../core.py" line="520" />
             <location filename="../new_layer_dialog.py" line="135" />
             <location filename="../processing_provider.py" line="64" />
             <source>User</source>
@@ -194,7 +194,7 @@
         <message>
             <location filename="../browser.py" line="468" />
             <source>Database Account…</source>
-            <translation>Compte de la base…</translation>
+            <translation>Connexion à la base…</translation>
         </message>
         <message>
             <location filename="../browser.py" line="469" />
@@ -237,7 +237,7 @@
         <message>
             <location filename="../browser.py" line="501" />
             <source>{database} does not open with the default account (sa, empty password): give its user and password.</source>
-            <translation>{database} ne s'ouvre pas avec le compte par défaut (sa, mot de passe vide) : indiquez son utilisateur et son mot de passe.</translation>
+            <translation>{database} ne s'ouvre pas avec la connexion par défaut (sa, mot de passe vide) : indiquez son utilisateur et son mot de passe.</translation>
         </message>
         <message>
             <location filename="../browser.py" line="534" />
@@ -319,189 +319,189 @@ Ses valeurs seront perdues.</translation>
             <translation>Import de {count} couche(s) dans {name}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="118" />
+            <location filename="../core.py" line="131" />
             <source>The H2GIS driver for GDAL is not loaded</source>
             <translation>Le pilote H2GIS pour GDAL n'est pas chargé</translation>
         </message>
         <message>
-            <location filename="../core.py" line="124" />
+            <location filename="../core.py" line="137" />
             <source>The directory {directory} does not exist</source>
             <translation>Le dossier {directory} n'existe pas</translation>
         </message>
         <message>
-            <location filename="../core.py" line="166" />
+            <location filename="../core.py" line="179" />
             <source>No table {table}</source>
             <translation>Pas de table {table}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="210" />
+            <location filename="../core.py" line="223" />
             <source>The column {column} already exists in {table}</source>
             <translation>La colonne {column} existe déjà dans {table}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="230" />
+            <location filename="../core.py" line="243" />
             <source>No column {column} in {table}</source>
             <translation>Pas de colonne {column} dans {table}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="241" />
+            <location filename="../core.py" line="254" />
             <source>No table {table} in {path}</source>
             <translation>Pas de table {table} dans {path}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="244" />
+            <location filename="../core.py" line="257" />
             <source>Cannot delete the table {table}</source>
             <translation>Impossible de supprimer la table {table}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="250" />
+            <location filename="../core.py" line="263" />
             <source>Text (string)</source>
             <translation>Texte (chaîne de caractères)</translation>
         </message>
         <message>
-            <location filename="../core.py" line="251" />
+            <location filename="../core.py" line="264" />
             <source>Whole number (integer)</source>
             <translation>Nombre entier (entier)</translation>
         </message>
         <message>
-            <location filename="../core.py" line="252" />
+            <location filename="../core.py" line="265" />
             <source>Whole number (integer 64 bit)</source>
             <translation>Nombre entier (entier 64 bits)</translation>
         </message>
         <message>
-            <location filename="../core.py" line="253" />
+            <location filename="../core.py" line="266" />
             <source>Decimal number (real)</source>
             <translation>Nombre décimal (réel)</translation>
         </message>
         <message>
-            <location filename="../core.py" line="254" />
+            <location filename="../core.py" line="267" />
             <source>Date</source>
             <translation>Date</translation>
         </message>
         <message>
-            <location filename="../core.py" line="255" />
+            <location filename="../core.py" line="268" />
             <source>Date and time</source>
             <translation>Date et heure</translation>
         </message>
         <message>
-            <location filename="../core.py" line="256" />
+            <location filename="../core.py" line="269" />
             <source>Boolean</source>
             <translation>Booléen</translation>
         </message>
         <message>
-            <location filename="../core.py" line="285" />
+            <location filename="../core.py" line="298" />
             <source>Cannot create the field {field}</source>
             <translation>Impossible de créer le champ {field}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="316" />
+            <location filename="../core.py" line="329" />
             <source>The table {table} already exists in {path}</source>
             <translation>La table {table} existe déjà dans {path}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="327" />
+            <location filename="../core.py" line="340" />
             <source>Cannot read {layer}: {error}</source>
             <translation>Impossible de lire {layer} : {error}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="329" />
+            <location filename="../core.py" line="342" />
             <source>Canceled</source>
             <translation>Annulé</translation>
         </message>
         <message>
-            <location filename="../core.py" line="338" />
+            <location filename="../core.py" line="351" />
             <source>{layer}: {count} Multi geometries in a {type} layer: the table {table} is Multi, to hold them</source>
             <translation>{layer} : {count} géométries Multi dans une couche {type} : la table {table} est Multi pour pouvoir les contenir</translation>
         </message>
         <message>
-            <location filename="../core.py" line="385" />
+            <location filename="../core.py" line="398" />
             <source>No SQL statement</source>
             <translation>Pas d'instruction SQL</translation>
         </message>
         <message>
-            <location filename="../core.py" line="465" />
+            <location filename="../core.py" line="495" />
             <source>File</source>
             <translation>Fichier</translation>
         </message>
         <message>
-            <location filename="../core.py" line="471" />
+            <location filename="../core.py" line="501" />
             <source>Size</source>
             <translation>Taille</translation>
         </message>
         <message>
-            <location filename="../core.py" line="474" />
+            <location filename="../core.py" line="504" />
             <source>Modified</source>
             <translation>Modifié</translation>
         </message>
         <message>
-            <location filename="../core.py" line="481" />
+            <location filename="../core.py" line="511" />
             <source>Created</source>
             <translation>Créé</translation>
         </message>
         <message>
-            <location filename="../core.py" line="483" />
+            <location filename="../core.py" line="513" />
             <source>Storage format</source>
             <translation>Format de stockage</translation>
         </message>
         <message>
-            <location filename="../core.py" line="486" />
+            <location filename="../core.py" line="516" />
             <source>Writable</source>
             <translation>Modifiable</translation>
         </message>
         <message>
-            <location filename="../core.py" line="486" />
+            <location filename="../core.py" line="516" />
             <source>yes</source>
             <translation>oui</translation>
         </message>
         <message>
-            <location filename="../core.py" line="486" />
+            <location filename="../core.py" line="516" />
             <source>no (read-only file)</source>
             <translation>non (fichier en lecture seule)</translation>
         </message>
         <message>
-            <location filename="../core.py" line="488" />
+            <location filename="../core.py" line="518" />
             <source>Status</source>
             <translation>État</translation>
         </message>
         <message>
-            <location filename="../core.py" line="488" />
+            <location filename="../core.py" line="518" />
             <source>file not found</source>
             <translation>fichier introuvable</translation>
         </message>
         <message>
-            <location filename="../core.py" line="492" />
+            <location filename="../core.py" line="522" />
             <source>H2 version</source>
             <translation>Version de H2</translation>
         </message>
         <message>
-            <location filename="../core.py" line="492" />
+            <location filename="../core.py" line="522" />
             <source>H2GIS version</source>
             <translation>Version de H2GIS</translation>
         </message>
         <message>
-            <location filename="../core.py" line="500" />
+            <location filename="../core.py" line="530" />
             <source>Tables</source>
             <translation>Tables</translation>
         </message>
         <message>
-            <location filename="../core.py" line="500" />
+            <location filename="../core.py" line="530" />
             <source>{count} ({spatial} with geometry)</source>
             <translation>{count} ({spatial} avec géométrie)</translation>
         </message>
         <message>
-            <location filename="../core.py" line="502" />
+            <location filename="../core.py" line="532" />
             <location filename="../new_layer_dialog.py" line="76" />
-            <location filename="../sql_dialog.py" line="363" />
+            <location filename="../sql_dialog.py" line="417" />
             <source>Database</source>
             <translation>Base de données</translation>
         </message>
         <message>
-            <location filename="../core.py" line="502" />
+            <location filename="../core.py" line="532" />
             <source>cannot be opened: {error}</source>
             <translation>impossible à ouvrir : {error}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="626" />
+            <location filename="../core.py" line="656" />
             <source>Cannot save the password in the authentication database of QGIS</source>
             <translation>Impossible d'enregistrer le mot de passe dans la base d'authentification de QGIS</translation>
         </message>
@@ -554,6 +554,101 @@ Ses valeurs seront perdues.</translation>
             <location filename="../driver.py" line="162" />
             <source>Downloading the H2GIS driver for GDAL {version}...</source>
             <translation>Téléchargement du pilote H2GIS pour GDAL {version}…</translation>
+        </message>
+        <message>
+            <location filename="../layers.py" line="104" />
+            <source>{function}: a string is not closed</source>
+            <translation>{function} : une chaîne n'est pas fermée</translation>
+        </message>
+        <message>
+            <location filename="../layers.py" line="119" />
+            <source>{function}: argument {number} must be a string in quotes or NULL</source>
+            <translation>{function} : l'argument {number} doit être une chaîne entre apostrophes ou NULL</translation>
+        </message>
+        <message>
+            <location filename="../layers.py" line="126" />
+            <source>{function}: a comma is missing after argument {number}</source>
+            <translation>{function} : il manque une virgule après l'argument {number}</translation>
+        </message>
+        <message>
+            <location filename="../layers.py" line="143" />
+            <source>{function} takes {least} to {most} arguments, not {count}</source>
+            <translation>{function} prend de {least} à {most} arguments, pas {count}</translation>
+        </message>
+        <message>
+            <location filename="../layers.py" line="147" />
+            <source>QGIS_ADD_LAYER: a query or a table name is needed</source>
+            <translation>QGIS_ADD_LAYER : une requête ou un nom de table est nécessaire</translation>
+        </message>
+        <message>
+            <location filename="../layers.py" line="149" />
+            <source>QGIS_REMOVE_LAYER: a layer name or a group is needed</source>
+            <translation>QGIS_REMOVE_LAYER : un nom de couche ou un groupe est nécessaire</translation>
+        </message>
+        <message>
+            <location filename="../layers.py" line="151" />
+            <source>QGIS_ZOOM_TO: a layer name, a group or a query is needed</source>
+            <translation>QGIS_ZOOM_TO : un nom de couche, un groupe ou une requête est nécessaire</translation>
+        </message>
+        <message>
+            <location filename="../layers.py" line="176" />
+            <source>Table "{table}" not found</source>
+            <translation>Table « {table} » introuvable</translation>
+        </message>
+        <message>
+            <location filename="../layers.py" line="228" />
+            <source>Relative path {path}: save the script or the QGIS project, the path is from its folder</source>
+            <translation>Chemin relatif {path} : enregistrez le script ou le projet QGIS, le chemin part de son dossier</translation>
+        </message>
+        <message>
+            <location filename="../layers.py" line="243" />
+            <source>Style file not found: {path}</source>
+            <translation>Fichier de style introuvable : {path}</translation>
+        </message>
+        <message>
+            <location filename="../layers.py" line="252" />
+            <source>The style cannot be loaded: {error}</source>
+            <translation>Le style ne peut pas être chargé : {error}</translation>
+        </message>
+        <message>
+            <location filename="../layers.py" line="268" />
+            <source>Query</source>
+            <translation>Requête</translation>
+        </message>
+        <message>
+            <location filename="../layers.py" line="272" />
+            <source>The layer is not valid: {error}</source>
+            <translation>La couche n'est pas valide : {error}</translation>
+        </message>
+        <message>
+            <location filename="../layers.py" line="293" />
+            <source>The layer {name} has no CRS: its geometries have no SRID, it is drawn as if it were in the CRS of the map. Use ST_SetSRID(geometry, srid) in the query.</source>
+            <translation>La couche {name} n'a pas de SCR : ses géométries n'ont pas de SRID, elle est dessinée comme si elle était dans le SCR de la carte. Utilisez ST_SetSRID(géométrie, srid) dans la requête.</translation>
+        </message>
+        <message>
+            <location filename="../layers.py" line="374" />
+            <source>QGIS_ZOOM_TO: the query gives no geometry, the map does not move</source>
+            <translation>QGIS_ZOOM_TO : la requête ne donne aucune géométrie, la carte ne bouge pas</translation>
+        </message>
+        <message>
+            <location filename="../layers.py" line="375" />
+            <source>the query</source>
+            <translation>la requête</translation>
+        </message>
+        <message>
+            <location filename="../layers.py" line="380" />
+            <source>Group "{group}" not found</source>
+            <translation>Groupe « {group} » introuvable</translation>
+        </message>
+        <message>
+            <location filename="../layers.py" line="388" />
+            <source>Layer "{name}" not found</source>
+            <translation>Couche « {name} » introuvable</translation>
+        </message>
+        <message>
+            <location filename="../layers.py" line="395" />
+            <source>QGIS_ZOOM_TO: {what} has no geometry, the map does not move</source>
+            <translation>QGIS_ZOOM_TO : {what} n'a aucune géométrie, la carte ne bouge pas</translation>
         </message>
         <message>
             <location filename="../new_layer_dialog.py" line="46" />
@@ -638,7 +733,7 @@ Ses valeurs seront perdues.</translation>
         <message>
             <location filename="../new_layer_dialog.py" line="120" />
             <source>Fields List (an FID column is added as the key)</source>
-            <translation>Liste des champs (une colonne FID est ajoutée comme clé)</translation>
+            <translation>Liste des champs (une colonne FID est ajoutée comme identifiant)</translation>
         </message>
         <message>
             <location filename="../new_layer_dialog.py" line="122" />
@@ -648,7 +743,7 @@ Ses valeurs seront perdues.</translation>
         <message>
             <location filename="../new_layer_dialog.py" line="130" />
             <source>Database account</source>
-            <translation>Compte de la base</translation>
+            <translation>Connexion à la base</translation>
         </message>
         <message>
             <location filename="../new_layer_dialog.py" line="134" />
@@ -801,273 +896,283 @@ Utilisateur et mot de passe : l'administrateur d'une nouvelle base, ou ceux d'un
             <translation>Base vide : aucune table pour l'instant</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="220" />
+            <location filename="../sql_dialog.py" line="221" />
             <source>Close the message</source>
             <translation>Fermer le message</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="296" />
+            <location filename="../sql_dialog.py" line="327" />
             <source>H2GIS — SQL on {database}</source>
             <translation>H2GIS — SQL sur {database}</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="371" />
+            <location filename="../sql_dialog.py" line="425" />
             <source>Open a Script… (Ctrl+O)</source>
             <translation>Ouvrir un script… (Ctrl+O)</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="372" />
+            <location filename="../sql_dialog.py" line="426" />
             <source>Save the Script (Ctrl+S)</source>
             <translation>Enregistrer le script (Ctrl+S)</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="373" />
+            <location filename="../sql_dialog.py" line="427" />
             <source>Save the Script As…</source>
             <translation>Enregistrer le script sous…</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="419" />
+            <location filename="../sql_dialog.py" line="473" />
             <source>Execute all the script, or the selected text (Ctrl+Return)</source>
             <translation>Exécuter tout le script, ou le texte sélectionné (Ctrl+Entrée)</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="421" />
+            <location filename="../sql_dialog.py" line="475" />
             <source>Stop</source>
             <translation>Arrêter</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="423" />
+            <location filename="../sql_dialog.py" line="477" />
             <source>Stop the script: the statement running is canceled</source>
             <translation>Arrêter le script : l'instruction en cours est annulée</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="427" />
+            <location filename="../sql_dialog.py" line="481" />
             <source>Clear</source>
             <translation>Effacer</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="428" />
+            <location filename="../sql_dialog.py" line="482" />
             <source>Clear the script</source>
             <translation>Effacer le script</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="430" />
+            <location filename="../sql_dialog.py" line="484" />
             <source>Format SQL</source>
             <translation>Formater le SQL</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="433" />
+            <location filename="../sql_dialog.py" line="487" />
             <source>Format the selected SQL, or all the script (Ctrl+Shift+F)</source>
             <translation>Formater le SQL sélectionné, ou tout le script (Ctrl+Maj+F)</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="437" />
+            <location filename="../sql_dialog.py" line="491" />
             <source>Format</source>
             <translation>Formater</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="460" />
+            <location filename="../sql_dialog.py" line="514" />
             <source>Output</source>
             <translation>Sortie</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="462" />
+            <location filename="../sql_dialog.py" line="516" />
             <source>The rows of the last query</source>
             <translation>Les lignes de la dernière requête</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="468" />
+            <location filename="../sql_dialog.py" line="522" />
             <source>Clear Output</source>
             <translation>Effacer la sortie</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="471" />
+            <location filename="../sql_dialog.py" line="525" />
             <source>Clear the output</source>
             <translation>Effacer la sortie</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="480" />
+            <location filename="../sql_dialog.py" line="534" />
             <source>Running…</source>
             <translation>Exécution en cours…</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="534" />
+            <location filename="../sql_dialog.py" line="588" />
             <source>No H2GIS database: add one in the Browser (H2GIS)</source>
             <translation>Pas de base H2GIS : ajoutez-en une dans l'Explorateur (H2GIS)</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="538" />
+            <location filename="../sql_dialog.py" line="592" />
             <source>Execute Selection</source>
             <translation>Exécuter la sélection</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="538" />
+            <location filename="../sql_dialog.py" line="592" />
             <source>Execute Script</source>
             <translation>Exécuter le script</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="576" />
-            <location filename="../sql_dialog.py" line="942" />
-            <location filename="../sql_dialog.py" line="952" />
-            <location filename="../sql_dialog.py" line="595" />
-            <location filename="../sql_dialog.py" line="625" />
+            <location filename="../sql_dialog.py" line="630" />
+            <location filename="../sql_dialog.py" line="1035" />
+            <location filename="../sql_dialog.py" line="1045" />
+            <location filename="../sql_dialog.py" line="649" />
+            <location filename="../sql_dialog.py" line="679" />
             <source>H2GIS — SQL</source>
             <translation>H2GIS — SQL</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="576" />
+            <location filename="../sql_dialog.py" line="630" />
             <source>Save the changes of {file}?</source>
             <translation>Enregistrer les modifications de {file} ?</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="585" />
+            <location filename="../sql_dialog.py" line="639" />
             <source>Open a SQL Script</source>
             <translation>Ouvrir un script SQL</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="586" />
-            <location filename="../sql_dialog.py" line="613" />
+            <location filename="../sql_dialog.py" line="640" />
+            <location filename="../sql_dialog.py" line="667" />
             <source>SQL scripts (*.sql);;All files (*)</source>
             <translation>Scripts SQL (*.sql);;Tous les fichiers (*)</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="595" />
+            <location filename="../sql_dialog.py" line="649" />
             <source>Cannot open {file}:
 {error}</source>
             <translation>Impossible d'ouvrir {file} :
 {error}</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="612" />
+            <location filename="../sql_dialog.py" line="666" />
             <source>Save the SQL Script</source>
             <translation>Enregistrer le script SQL</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="625" />
+            <location filename="../sql_dialog.py" line="679" />
             <source>Cannot save {file}:
 {error}</source>
             <translation>Impossible d'enregistrer {file} :
 {error}</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="713" />
+            <location filename="../sql_dialog.py" line="779" />
+            <source>SQL on {database}, line {line}: {error}</source>
+            <translation>SQL sur {database}, ligne {line} : {error}</translation>
+        </message>
+        <message>
+            <location filename="../sql_dialog.py" line="794" />
             <source>Stopping: the script stops after the statement running (canceling it needs the rights of an administrator)</source>
             <translation>Arrêt demandé : le script s'arrêtera après l'instruction en cours (l'annuler demande les droits d'administrateur)</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="766" />
+            <location filename="../sql_dialog.py" line="847" />
             <source>Stopping… · {elapsed}</source>
             <translation>Arrêt en cours… · {elapsed}</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="768" />
+            <location filename="../sql_dialog.py" line="849" />
             <source>Statement {number} of {count} · {elapsed}</source>
             <translation>Instruction {number} sur {count} · {elapsed}</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="771" />
+            <location filename="../sql_dialog.py" line="852" />
             <source>Running · {elapsed}</source>
             <translation>Exécution · {elapsed}</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="791" />
+            <location filename="../sql_dialog.py" line="872" />
             <source>Statement {number} of {count} (line {line}): {error}</source>
             <translation>Instruction {number} sur {count} (ligne {line}) : {error}</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="798" />
+            <location filename="../sql_dialog.py" line="879" />
             <source>SQL on {database}, line {line}: {error}
 {sql}</source>
             <translation>SQL sur {database}, ligne {line} : {error}
 {sql}</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="806" />
+            <location filename="../sql_dialog.py" line="889" />
             <source>{count} statements executed. </source>
             <translation>{count} instructions exécutées. </translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="814" />
+            <location filename="../sql_dialog.py" line="897" />
             <source>Statement executed ({seconds} s)</source>
             <translation>Instruction exécutée ({seconds} s)</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="819" />
+            <location filename="../sql_dialog.py" line="902" />
             <source>The first {count} rows ({seconds} s)</source>
             <translation>Les {count} premières lignes ({seconds} s)</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="821" />
+            <location filename="../sql_dialog.py" line="904" />
             <source>1 row ({seconds} s)</source>
             <translation>1 ligne ({seconds} s)</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="823" />
+            <location filename="../sql_dialog.py" line="906" />
             <source>{count} rows ({seconds} s)</source>
             <translation>{count} lignes ({seconds} s)</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="831" />
+            <location filename="../sql_dialog.py" line="914" />
             <source>Script stopped before its first statement: nothing was run.</source>
             <translation>Script arrêté avant sa première instruction : rien n'a été exécuté.</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="836" />
+            <location filename="../sql_dialog.py" line="919" />
             <source>Statement stopped (line {line}): it was canceled.</source>
             <translation>Instruction arrêtée (ligne {line}) : elle a été annulée.</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="838" />
+            <location filename="../sql_dialog.py" line="921" />
             <source>Script stopped during statement {number} of {count} (line {line}), which was canceled.</source>
             <translation>Script arrêté pendant l'instruction {number} sur {count} (ligne {line}), qui a été annulée.</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="841" />
+            <location filename="../sql_dialog.py" line="924" />
             <source>Statement 1 remains applied.</source>
             <translation>L'instruction 1 reste appliquée.</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="843" />
+            <location filename="../sql_dialog.py" line="926" />
             <source>Statements 1 and 2 remain applied.</source>
             <translation>Les instructions 1 et 2 restent appliquées.</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="845" />
+            <location filename="../sql_dialog.py" line="928" />
             <source>Statements 1 to {last} remain applied.</source>
             <translation>Les instructions 1 à {last} restent appliquées.</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="848" />
+            <location filename="../sql_dialog.py" line="931" />
             <source>Statement {first} was not run.</source>
             <translation>L'instruction {first} n'a pas été lancée.</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="850" />
+            <location filename="../sql_dialog.py" line="933" />
             <source>Statements {first} and {last} were not run.</source>
             <translation>Les instructions {first} et {last} n'ont pas été lancées.</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="852" />
+            <location filename="../sql_dialog.py" line="935" />
             <source>Statements {first} to {last} were not run.</source>
             <translation>Les instructions {first} à {last} n'ont pas été lancées.</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="854" />
+            <location filename="../sql_dialog.py" line="937" />
             <source>Stopped after {elapsed}</source>
             <translation>Arrêté après {elapsed}</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="873" />
+            <location filename="../sql_dialog.py" line="947" />
+            <source>Line {line}: {warning}</source>
+            <translation>Ligne {line} : {warning}</translation>
+        </message>
+        <message>
+            <location filename="../sql_dialog.py" line="966" />
             <source>The SQL could not be formatted: {error}</source>
             <translation>Le SQL n'a pas pu être formaté : {error}</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="913" />
+            <location filename="../sql_dialog.py" line="1006" />
             <source>Error</source>
             <translation>Erreur</translation>
         </message>
         <message>
-            <location filename="../sql_dialog.py" line="952" />
+            <location filename="../sql_dialog.py" line="1045" />
             <source>A script is running. Stop it?</source>
             <translation>Un script est en cours d'exécution. L'arrêter ?</translation>
         </message>

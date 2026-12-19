@@ -306,6 +306,56 @@ ogr2ogr -update -append -doo AUTO_SERVER=YES mydb.mv.db roads.geojson -nln ROADS
 | `OVERWRITE` | `NO` | Replace an existing table of the same name (refused if a view depends on it) |
 
 
+### Layers from SQL scripts
+
+In the SQL panel, some functions have been added to interact with QGIS.
+
+```sql
+CALL QGIS_ADD_LAYER(source [, name [, style [, group]]]);
+CALL QGIS_REMOVE_LAYER(name [, group]);
+CALL QGIS_ZOOM_TO(target [, group]);
+```
+
+- `QGIS_ADD_LAYER` transforms a query or table as a QGIS layer.
+
+- `source`: a query (`SELECT ...`, a read-only layer run again when it is
+  drawn) or the name of a table. `name`: the name of the layer (the table, or
+  *Query*). `style`: a `.qml` file (the style of QGIS by default). `group`: the
+  group of the layer, `'Analysis/Indicators'` for a group in a group, made if
+  missing.
+- Each argument is a string in quotes (`''` for a quote in it) or `NULL` for
+  its default.
+- The path of a style works on Linux, Windows and macOS: `/` or `\` as
+  separator, `~`, `$VAR`, `${VAR}` or `%VAR%` (`'%USERPROFILE%\styles\grid.qml'`,
+  `'~/styles/grid.qml'`), and a relative path (`'styles/grid.qml'`) from the
+  folder of the `.sql` file of the script, else of the QGIS project: a script
+  with its styles next to it runs on all systems.
+- A layer of the same name in the same group, from the same database, is
+  replaced: its source changes, its place and its style stay, so a script can
+  be run again.
+- `QGIS_REMOVE_LAYER` removes the layers of the name in the group, or in all
+  the project without group; `CALL QGIS_REMOVE_LAYER(NULL, 'Analysis')` removes the
+  group and its layers. Removing what is not there is not an error.
+- `QGIS_ZOOM_TO` zooms the map to the layers of the name (in the group, or in
+  all the project without group), to all the layers of a group
+  (`CALL QGIS_ZOOM_TO(NULL, 'Analysis')`), or to the geometries of a query
+  (`CALL QGIS_ZOOM_TO('SELECT THE_GEOM FROM TOWNS WHERE NAME = ''Vannes''')`).
+  The extent is reprojected to the CRS of the map, with a margin; a single
+  point centers the map. A layer or a group not found is an error; a query
+  without geometry is a warning, the map does not move.
+- The CRS of a layer is the SRID of its geometries (a computed geometry keeps
+  it), reprojected by QGIS to the CRS of the map. A layer whose geometries
+  have no SRID (0) is added with a warning, as it is drawn as if it were in
+  the CRS of the map: `ST_SetSRID(THE_GEOM, 2154)` in the query fixes it.
+
+```sql
+CALL QGIS_ADD_LAYER('SELECT ID, THE_GEOM FROM GRID WHERE TYPE = ''A''', 'Cells A', NULL, 'Analysis/Indicators');
+CALL QGIS_ADD_LAYER('GRID', NULL, '/home/me/grid.qml', 'Analysis');
+CALL QGIS_ZOOM_TO('Cells A', 'Analysis/Indicators');
+```
+
+Elsewhere (DBeaver, H2GIS in Java, GDAL), H2 gives `Function "QGIS_ADD_LAYER" not found`.
+
 ## License
 
 This librairy and the QGIS plugin are distributed under LGPL 3.0.
