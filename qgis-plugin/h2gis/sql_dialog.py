@@ -51,6 +51,7 @@ ICON = os.path.join(os.path.dirname(__file__), "icon.png")
 LIMIT = 1000
 LAST_SQL = "h2gis/lastSql"
 LAST_SQL_DIRECTORY = "h2gis/lastSqlDirectory"
+OUTPUT_VISIBLE = "h2gis/sqlOutputVisible"
 MAX_TEXT = 200  # characters of a value shown in a cell (long geometries)
 
 
@@ -438,6 +439,7 @@ class SqlPanel(QWidget):
         layout.addLayout(database_row)
 
         splitter = QSplitter(Qt.Vertical)
+        self.splitter = splitter
         top = QWidget()
         top_layout = QVBoxLayout(top)
         top_layout.setContentsMargins(0, 0, 0, 0)
@@ -511,10 +513,13 @@ class SqlPanel(QWidget):
         bottom_layout = QVBoxLayout(bottom)
         bottom_layout.setContentsMargins(0, 0, 0, 0)
         output_row = QHBoxLayout()
-        output = QLabel(tr("Output"))
-        output.setStyleSheet("font-weight: bold;")
-        output.setToolTip(tr("The rows of the last query"))
-        output_row.addWidget(output)
+        # The title of the output, an arrow to hide it (the editor takes its place) or show it
+        self.output_button = QToolButton()
+        self.output_button.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
+        self.output_button.setAutoRaise(True)
+        self.output_button.setStyleSheet("QToolButton { font-weight: bold; }")
+        self.output_button.clicked.connect(lambda: self.set_output_visible(not self.output_visible))
+        output_row.addWidget(self.output_button)
         output_row.addStretch(1)
         self.clear_output_button = QToolButton()
         icon = QgsApplication.getThemeIcon("/console/iconClearConsole.svg")
@@ -527,18 +532,27 @@ class SqlPanel(QWidget):
         self.clear_output_button.clicked.connect(self.clear_output)
         output_row.addWidget(self.clear_output_button)
         bottom_layout.addLayout(output_row)
+        self.output_content = QWidget()
+        content_layout = QVBoxLayout(self.output_content)
+        content_layout.setContentsMargins(0, 0, 0, 0)
         self.table = QTableWidget()
         self.table.setEditTriggers(QAbstractItemView.NoEditTriggers)
         self.table.setAlternatingRowColors(True)
-        bottom_layout.addWidget(self.table)
+        content_layout.addWidget(self.table)
         self.running_label = QLabel(tr("Running…"))
         self.running_label.setAlignment(Qt.AlignCenter)
         self.running_label.setStyleSheet("color: gray;")
         self.running_label.hide()
-        bottom_layout.addWidget(self.running_label, 1)
+        content_layout.addWidget(self.running_label, 1)
+        bottom_layout.addWidget(self.output_content, 1)
+        self.bottom = bottom
         splitter.addWidget(bottom)
         splitter.setSizes([200, 250])
+        splitter.setCollapsible(1, False)
         layout.addWidget(splitter, 1)
+        self.output_sizes = None  # the sizes of the splitter before the output was hidden
+        self.output_visible = True
+        self.set_output_visible(QgsSettings().value(OUTPUT_VISIBLE, True, type=bool), save=False)
 
         for keys in ("Ctrl+Return", "Ctrl+Enter"):
             QShortcut(QKeySequence(keys), self, activated=self.execute,
@@ -1000,6 +1014,7 @@ class SqlPanel(QWidget):
         self.table.clear()
         self.table.setRowCount(0)
         self.table.setColumnCount(0)
+        self._show_output_title()
 
     def _show_error(self, message):
         """The error in the banner under the editor; no result."""
@@ -1007,6 +1022,40 @@ class SqlPanel(QWidget):
         self.status.setStyleSheet("color: #c00;")
         self._clear_rows()
         self._show_banner(message)
+
+    def set_output_visible(self, visible, save=True):
+        """Show the output, or hide it: its title only, the editor taking its place."""
+        if visible == self.output_visible and self.output_content.isVisible() == visible:
+            self._show_output_title()
+            return
+        if not visible:
+            self.output_sizes = self.splitter.sizes()
+        self.output_visible = visible
+        self.output_content.setVisible(visible)
+        if visible:
+            self.bottom.setMaximumHeight(16777215)
+            if self.output_sizes and self.output_sizes[1] > self.output_button.sizeHint().height() * 2:
+                self.splitter.setSizes(self.output_sizes)
+            else:
+                total = sum(self.splitter.sizes()) or 450
+                self.splitter.setSizes([total * 4 // 9, total * 5 // 9])
+        else:
+            self.bottom.setMaximumHeight(self.output_button.sizeHint().height() + 2)
+        self._show_output_title()
+        if save:
+            QgsSettings().setValue(OUTPUT_VISIBLE, visible)
+
+    def _show_output_title(self):
+        """Output, with the number of rows when the output is hidden."""
+        self.output_button.setArrowType(Qt.DownArrow if self.output_visible else Qt.RightArrow)
+        rows = self.table.rowCount()
+        if self.output_visible or not rows:
+            self.output_button.setText(tr("Output"))
+        elif rows == 1:
+            self.output_button.setText(tr("Output (1 row)"))
+        else:
+            self.output_button.setText(tr("Output ({count} rows)").format(count=rows))
+        self.output_button.setToolTip(tr("Hide the output") if self.output_visible else tr("Show the output"))
 
     def _show_rows(self, result):
         self.table.clear()
@@ -1027,6 +1076,10 @@ class SqlPanel(QWidget):
         self.table.resizeColumnsToContents()
         for c in range(self.table.columnCount()):
             self.table.setColumnWidth(c, min(self.table.columnWidth(c), 400))
+        if result["rows"] and not self.output_visible:
+            self.set_output_visible(True, save=False)  # rows not to miss; hidden again by a click
+        self._show_output_title()
+
 
 class SqlDock(QgsDockWidget):
     """The SQL panel, docked in the QGIS window."""
