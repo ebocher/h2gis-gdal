@@ -488,6 +488,31 @@ def is_canceled(error):
     return "canceled" in str(error).lower() or "90107" in str(error) or "57014" in str(error)
 
 
+def schema_names(path, user=DEFAULT_USER, password="", *, extra=()):
+    """
+    The names of a database for the completion of SQL, read in its
+    INFORMATION_SCHEMA with one connection: {"tables": [(schema, table)],
+    "columns": {(schema, table): [column]}, "functions": [name]}.
+    """
+    session = Session(path, user, password, extra=extra)
+    try:
+        def rows(sql):
+            return session.execute(sql, limit=1000000)["rows"]
+
+        tables = [tuple(r) for r in rows(
+            "SELECT TABLE_SCHEMA, TABLE_NAME FROM INFORMATION_SCHEMA.TABLES "
+            "WHERE TABLE_SCHEMA <> 'INFORMATION_SCHEMA'")]
+        columns = {}
+        for schema, table, column in rows(
+                "SELECT TABLE_SCHEMA, TABLE_NAME, COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS "
+                "WHERE TABLE_SCHEMA <> 'INFORMATION_SCHEMA' ORDER BY ORDINAL_POSITION"):
+            columns.setdefault((schema, table), []).append(column)
+        functions = sorted({r[0] for r in rows("SELECT DISTINCT ROUTINE_NAME FROM INFORMATION_SCHEMA.ROUTINES")})
+        return {"tables": tables, "columns": columns, "functions": functions}
+    finally:
+        session.close()
+
+
 def database_info(path, user=DEFAULT_USER, password="", *, extra=()):
     """[(label, value)] about a database file, for the properties dialog."""
     import datetime

@@ -435,8 +435,11 @@ class GuiProvider(QgsDataItemGuiProvider):
 
     def refresh(self, connection=None):
         refresh_browser(self.plugin.iface, connection)
-        if connection is None and self.dock is not None and not sip.isdeleted(self.dock):
-            self.dock.panel.reload_connections()  # a connection added, removed or renamed
+        if self.dock is not None and not sip.isdeleted(self.dock):
+            if connection is None:
+                self.dock.panel.reload_connections()  # a connection added, removed or renamed
+            else:
+                self.dock.panel.database_changed(connection)  # tables or columns of a database
 
     def name(self):
         return "H2GIS"
