@@ -319,12 +319,24 @@ def remove_layer(arguments):
             ids = [node.layerId() for node in group.findLayers()]
             project.removeMapLayers(ids)
             group.parent().removeChildNode(group)
+            _redraw(ids)
             return len(ids)
         ids = [node.layerId() for node in group.children() if QgsLayerTree.isLayer(node) and node.name() == name]
     else:
         ids = [node.layerId() for node in project.layerTreeRoot().findLayers() if node.name() == name]
     project.removeMapLayers(ids)
+    _redraw(ids)
     return len(ids)
+
+
+def _redraw(ids):
+    """
+    Draw the map again after layers are removed: the map drops them from its
+    layers, but keeps its image with them until it is drawn again.
+    """
+    canvas = _canvas()
+    if ids and canvas is not None:
+        canvas.refresh()
 
 
 def _no_crs_dialog():
