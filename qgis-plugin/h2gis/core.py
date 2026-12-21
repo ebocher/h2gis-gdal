@@ -317,12 +317,13 @@ def _count_multi(gpkg):
 
 
 def export_layer(layer, path, table, user=DEFAULT_USER, password="", overwrite=True,
-                 transform_context=None, feedback=None, *, extra=()):
+                 transform_context=None, feedback=None, geometry_name="THE_GEOM", *, extra=()):
     """
     Copy a QGIS vector layer into a table of a database (created if needed),
     and return the name of the table. The layer, of any provider, is written
     to a GeoPackage first, then copied by GDAL into the database opened with
-    its user and password.
+    its user and password. The geometry column is named geometry_name
+    (THE_GEOM, as in H2GIS), not as in the GeoPackage (geom).
     """
     ds = open_database(path, user, password, update=True, create=True, extra=extra)
     if not overwrite and _find_layer(ds, table) >= 0:
@@ -340,8 +341,10 @@ def export_layer(layer, path, table, user=DEFAULT_USER, password="", overwrite=T
             raise H2GISError(tr("Cannot read {layer}: {error}").format(layer=layer.name(), error=message))
         if feedback is not None and feedback.isCanceled():
             raise H2GISError(tr("Canceled"))
-        translate = {"layers": ["layer"], "layerName": table, "accessMode": "overwrite"}
-        multi = _count_multi(gpkg)
+        translate = {"layers": ["layer"], "layerName": table, "accessMode": "overwrite",
+                     # else GDAL names the column as in the GeoPackage
+                     "layerCreationOptions": [f"GEOMETRY_NAME={geometry_name}"]}
+        multi = _count_multi(gpkg) if layer.isSpatial() else 0
         if multi and not QgsWkbTypes.isMultiType(layer.wkbType()):
             # A Polygon (Line) layer of QGIS may hold MultiPolygons
             # (MultiLineStrings), that a POLYGON column of H2GIS refuses: the
