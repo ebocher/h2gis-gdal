@@ -93,7 +93,7 @@ struct Api
 
     /**
      * @brief Returns the versions built into the library, as JSON:
-     *        {"cApi":4,"h2gis":"2.2.6","h2":"2.5.252","jts":"1.20.0"}.
+     *        {"cApi":4,"h2gis":"2.2.7","h2":"2.6.260","jts":"1.20.0"}.
      * @param thread Thread handle.
      * @return Newly allocated null-terminated string; must be released with
      *         free_string() (see TakeString()). Null with a library older

@@ -37,10 +37,11 @@ on:
         options:
           - latest
           - graalvm-snapshot
+          - v2.2.7
           - v2.2.6
         default: latest
       h2gis_other:
-        description: "Another H2GIS version (e.g. v2.2.7), used instead of the list above if given"
+        description: "Another H2GIS version (e.g. v2.2.8), used instead of the list above if given"
         type: string
         default: ""
 
@@ -49,7 +50,7 @@ permissions:
 
 # The H2GIS native libraries are published by the CI of H2GIS, on its GitHub
 # releases: graalvm-snapshot (the build of master) or the release of a version
-# (v2.2.6...). The config job chooses the release (H2GIS_NATIVE_URL of the
+# (v2.2.7...). The config job chooses the release (H2GIS_NATIVE_URL of the
 # jobs):
 # - manual run: the H2GIS version chosen in the form (latest by default);
 # - tag v* pushed: the last release of H2GIS;

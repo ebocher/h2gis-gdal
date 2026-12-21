@@ -46,16 +46,16 @@ The official QGIS application for macOS ships its own GDAL build is not covered 
 ## Version
 
 This driver is linked to a specific version of the H2 database: the H2GIS
-native library embeds one version of H2GIS, of H2 and of JTS (e.g H2 2.5.252 for
-H2GIS 2.2.6).
+native library embeds one version of H2GIS, of H2 and of JTS (e.g. H2 2.6.260 for
+H2GIS 2.2.7). H2 2.6.260 reads the databases written by H2 2.5.252 (H2GIS 2.2.6).
 
 `ogrinfo` shows the versions of the library in the metadata of a database
 (`JTS_VERSION` with a library of C API version 4 or later):
 
 ```
 Metadata:
-  H2GIS_VERSION=2.2.6
-  H2_VERSION=2.5.252
+  H2GIS_VERSION=2.2.7
+  H2_VERSION=2.6.260
   JTS_VERSION=1.20.0
 ```
 
@@ -63,7 +63,8 @@ Metadata:
 
 If a database does not open, it may have been written by another version of
 H2: H2 does not read the files of some other versions. The driver says so in
-its error message, for example with a database written by H2 2.4.240:
+its error message, for example with a database written by H2 2.4.240 and opened
+with H2GIS 2.2.6 (H2 2.5.252):
 
 ```
 ERROR 4: H2GIS: cannot open the database: Failed to open H2 connection:
@@ -135,11 +136,11 @@ environment. This produces `build/ogr_H2GIS.so` (`ogr_H2GIS.dll` on Windows).
 # Go to the root of the repository
 # Download the H2GIS native library for Linux next to the plugin.
 # H2GIS_NATIVE_URL: the GitHub release of H2GIS to download it from
-#   (graalvm-snapshot: the latest build of master; or a version, e.g. .../download/v2.2.6).
+#   (a version, e.g. .../download/v2.2.7; or graalvm-snapshot: the latest build of master).
 # The script downloads the library (h2gis-linux-x86_64.so) and the SHA256SUMS of the
 # release, checks the checksum, and saves the library as build/h2gis.so: the name and
 # the place where the plugin looks for it.
-H2GIS_NATIVE_URL=https://github.com/orbisgis/H2GIS/releases/download/graalvm-snapshot \
+H2GIS_NATIVE_URL=https://github.com/orbisgis/H2GIS/releases/download/v2.2.7 \
   bash .github/scripts/download-h2gis.sh h2gis-linux-x86_64.so build/h2gis.so
 export GDAL_DRIVER_PATH=$PWD/build
 ogrinfo -ro /tmp/migisdb.mv.db
