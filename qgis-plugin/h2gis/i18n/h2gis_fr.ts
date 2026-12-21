@@ -4,319 +4,324 @@
     <context>
         <name>H2GIS</name>
         <message>
-            <location filename="../browser.py" line="129" />
+            <location filename="../browser.py" line="130" />
             <source>text</source>
             <translation>texte</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="130" />
+            <location filename="../browser.py" line="131" />
             <source>integer</source>
             <translation>entier</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="131" />
+            <location filename="../browser.py" line="132" />
             <source>integer 64</source>
             <translation>entier 64</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="132" />
+            <location filename="../browser.py" line="133" />
             <source>real</source>
             <translation>réel</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="133" />
+            <location filename="../browser.py" line="134" />
             <source>date</source>
             <translation>date</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="134" />
+            <location filename="../browser.py" line="135" />
             <source>date and time</source>
             <translation>date et heure</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="135" />
+            <location filename="../browser.py" line="136" />
             <source>boolean</source>
             <translation>booléen</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="168" />
+            <location filename="../browser.py" line="169" />
             <source>The H2GIS driver is not loaded</source>
             <translation>Le pilote H2GIS n'est pas chargé</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="170" />
+            <location filename="../browser.py" line="171" />
             <source>File not found: {path}</source>
             <translation>Fichier introuvable : {path}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="257" />
+            <location filename="../browser.py" line="258" />
             <source>key</source>
             <translation>clé</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="258" />
+            <location filename="../browser.py" line="259" />
             <source>Key of the table (FID)</source>
             <translation>Identifiant de la table (FID)</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="263" />
+            <location filename="../browser.py" line="264" />
             <source>Geometry: {type} {crs}</source>
             <translation>Géométrie : {type} {crs}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="307" />
+            <location filename="../browser.py" line="308" />
             <source>H2GIS Database Account</source>
             <translation>Connexion à la base H2GIS</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="310" />
+            <location filename="../browser.py" line="311" />
             <source>Account and options of {database}</source>
             <translation>Connexion et options de {database}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="316" />
-            <location filename="../core.py" line="818" />
+            <location filename="../browser.py" line="317" />
+            <location filename="../core.py" line="829" />
             <location filename="../new_layer_dialog.py" line="135" />
             <location filename="../processing_provider.py" line="64" />
             <source>User</source>
             <translation>Utilisateur</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="317" />
+            <location filename="../browser.py" line="318" />
             <location filename="../new_layer_dialog.py" line="136" />
             <location filename="../processing_provider.py" line="65" />
             <source>Password</source>
             <translation>Mot de passe</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="319" />
+            <location filename="../browser.py" line="320" />
             <source>Share the database with other programs (AUTO_SERVER)</source>
             <translation>Partager la base avec d'autres programmes (AUTO_SERVER)</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="321" />
+            <location filename="../browser.py" line="322" />
             <source>The first program that opens the database serves it to the others (DBeaver, a Java application with ;AUTO_SERVER=TRUE, another QGIS...), which must use AUTO_SERVER too. Without it, two programs must never open the database at the same time.</source>
             <translation>Le premier programme qui ouvre la base la sert aux autres (DBeaver, une application Java avec ;AUTO_SERVER=TRUE, un autre QGIS…), qui doivent aussi utiliser AUTO_SERVER. Sans cette option, deux programmes ne doivent jamais ouvrir la base en même temps.</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="326" />
+            <location filename="../browser.py" line="327" />
             <source>List the tables without geometry</source>
             <translation>Lister les tables sans géométrie</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="330" />
+            <location filename="../browser.py" line="331" />
             <source>all</source>
             <translation>tous</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="331" />
+            <location filename="../browser.py" line="332" />
             <source>Schemas to list, as a SQL LIKE pattern (case sensitive): PUBLIC, GEO%...</source>
             <translation>Schémas à lister, sous forme de motif SQL LIKE (sensible à la casse) : PUBLIC, GEO%…</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="332" />
+            <location filename="../browser.py" line="333" />
             <source>Schemas</source>
             <translation>Schémas</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="351" />
+            <location filename="../browser.py" line="352" />
             <source>Cannot open the database:
 {error}</source>
             <translation>Impossible d'ouvrir la base :
 {error}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="385" />
+            <location filename="../browser.py" line="386" />
             <source>File Properties — {name}</source>
             <translation>Propriétés du fichier — {name}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="404" />
+            <location filename="../browser.py" line="405" />
             <source>Add a Column to {table}</source>
             <translation>Ajouter une colonne à {table}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="411" />
+            <location filename="../browser.py" line="412" />
             <location filename="../new_layer_dialog.py" line="110" />
             <location filename="../new_layer_dialog.py" line="116" />
             <source>Name</source>
             <translation>Nom</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="412" />
+            <location filename="../browser.py" line="413" />
             <location filename="../new_layer_dialog.py" line="111" />
             <location filename="../new_layer_dialog.py" line="116" />
             <source>Type</source>
             <translation>Type</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="424" />
+            <location filename="../browser.py" line="425" />
             <source>Give a name to the column.</source>
             <translation>Donnez un nom à la colonne.</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="459" />
-            <location filename="../plugin.py" line="62" />
+            <location filename="../browser.py" line="460" />
+            <location filename="../plugin.py" line="63" />
             <source>New H2GIS Layer…</source>
             <translation>Nouvelle couche H2GIS…</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="460" />
+            <location filename="../browser.py" line="461" />
             <source>Add an Existing Database…</source>
             <translation>Ajouter une base existante…</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="463" />
+            <location filename="../browser.py" line="464" />
             <source>New Table…</source>
             <translation>Nouvelle table…</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="464" />
-            <location filename="../browser.py" line="482" />
+            <location filename="../browser.py" line="465" />
+            <location filename="../browser.py" line="483" />
             <source>Execute SQL…</source>
             <translation>Exécuter du SQL…</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="466" />
+            <location filename="../browser.py" line="467" />
             <source>Refresh</source>
             <translation>Rafraîchir</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="468" />
+            <location filename="../browser.py" line="469" />
             <source>Show in Files</source>
             <translation>Afficher dans le gestionnaire de fichiers</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="469" />
+            <location filename="../browser.py" line="470" />
             <source>File Properties…</source>
             <translation>Propriétés du fichier…</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="471" />
+            <location filename="../browser.py" line="472" />
             <source>Database Account…</source>
             <translation>Connexion à la base…</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="472" />
+            <location filename="../browser.py" line="473" />
             <source>Remove Connection</source>
             <translation>Supprimer la connexion</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="477" />
+            <location filename="../browser.py" line="478" />
             <source>Delete Column {column}…</source>
             <translation>Supprimer la colonne {column}…</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="479" />
-            <location filename="../browser.py" line="484" />
+            <location filename="../browser.py" line="480" />
+            <location filename="../browser.py" line="485" />
             <source>Add Column…</source>
             <translation>Ajouter une colonne…</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="486" />
+            <location filename="../browser.py" line="487" />
             <source>Delete Table {table}…</source>
             <translation>Supprimer la table {table}…</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="491" />
+            <location filename="../browser.py" line="492" />
             <source>Add an H2GIS Database</source>
             <translation>Ajouter une base H2GIS</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="492" />
+            <location filename="../browser.py" line="493" />
             <location filename="../new_layer_dialog.py" line="71" />
             <location filename="../processing_provider.py" line="71" />
             <source>H2GIS database (*.mv.db)</source>
             <translation>Base H2GIS (*.mv.db)</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="498" />
+            <location filename="../browser.py" line="499" />
             <source>{path} is already the connection {name}.</source>
             <translation>{path} est déjà la connexion {name}.</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="504" />
+            <location filename="../browser.py" line="505" />
             <source>{database} does not open with the default account (sa, empty password): give its user and password.</source>
             <translation>{database} ne s'ouvre pas avec la connexion par défaut (sa, mot de passe vide) : indiquez son utilisateur et son mot de passe.</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="537" />
+            <location filename="../browser.py" line="538" />
             <source>Remove the connection {name}?
 The database file is not deleted.</source>
             <translation>Supprimer la connexion {name} ?
 Le fichier de la base n'est pas supprimé.</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="548" />
+            <location filename="../browser.py" line="549" />
             <source>Delete the table {table} of {name}?
 Its data will be lost.</source>
             <translation>Supprimer la table {table} de {name} ?
 Ses données seront perdues.</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="556" />
+            <location filename="../browser.py" line="557" />
             <source>Cannot delete the table {table}:
 {error}</source>
             <translation>Impossible de supprimer la table {table} :
 {error}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="618" />
+            <location filename="../browser.py" line="619" />
             <source>Stop the editing of {layers} first: it shows the table {table}.</source>
             <translation>Arrêtez d'abord l'édition de {layers} : cette couche affiche la table {table}.</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="642" />
+            <location filename="../browser.py" line="643" />
             <source>Cannot add the column {column}:
 {error}</source>
             <translation>Impossible d'ajouter la colonne {column} :
 {error}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="646" />
+            <location filename="../browser.py" line="647" />
             <source>Column {column} added to {table}</source>
             <translation>Colonne {column} ajoutée à {table}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="655" />
+            <location filename="../browser.py" line="656" />
             <source>Delete the column {column} of {table}?
 Its values will be lost.</source>
             <translation>Supprimer la colonne {column} de {table} ?
 Ses valeurs seront perdues.</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="663" />
+            <location filename="../browser.py" line="664" />
             <source>Cannot delete the column {column}:
 {error}</source>
             <translation>Impossible de supprimer la colonne {column} :
 {error}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="690" />
+            <location filename="../browser.py" line="691" />
             <source>These tables exist and will be replaced:
 {tables}</source>
             <translation>Ces tables existent et seront remplacées :
 {tables}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="703" />
+            <location filename="../browser.py" line="704" />
             <source>Cannot open the layer {layer}</source>
             <translation>Impossible d'ouvrir la couche {layer}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="711" />
+            <location filename="../browser.py" line="712" />
             <source>Import into {name} failed: {error}</source>
             <translation>L'import dans {name} a échoué : {error}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="713" />
+            <location filename="../browser.py" line="714" />
             <source>{count} layer(s) imported into {name}: {tables}</source>
             <translation>{count} couche(s) importée(s) dans {name} : {tables}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="718" />
+            <location filename="../browser.py" line="719" />
             <source>Importing {count} layer(s) into {name}</source>
             <translation>Import de {count} couche(s) dans {name}</translation>
+        </message>
+        <message>
+            <location filename="../browser.py" line="808" />
+            <source>No vector layer in {files}</source>
+            <translation>Aucune couche vecteur dans {files}</translation>
         </message>
         <message>
             <location filename="../completion.py" line="268" />
@@ -420,116 +425,116 @@ Ses valeurs seront perdues.</translation>
             <translation>Impossible d'ajouter le champ {field}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="452" />
+            <location filename="../core.py" line="463" />
             <source>Cannot write the object {fid}</source>
             <translation>Impossible d'écrire l'objet {fid}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="492" />
+            <location filename="../core.py" line="503" />
             <source>Cannot read {layer}</source>
             <translation>Impossible de lire {layer}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="494" />
-            <location filename="../core.py" line="498" />
-            <location filename="../core.py" line="423" />
+            <location filename="../core.py" line="505" />
+            <location filename="../core.py" line="509" />
+            <location filename="../core.py" line="431" />
             <source>Canceled</source>
             <translation>Annulé</translation>
         </message>
         <message>
-            <location filename="../core.py" line="547" />
+            <location filename="../core.py" line="558" />
             <source>{layer}: {count} Multi geometries in a {type} layer: the table {table} is Multi, to hold them</source>
             <translation>{layer} : {count} géométries Multi dans une couche {type} : la table {table} est Multi pour pouvoir les contenir</translation>
         </message>
         <message>
-            <location filename="../core.py" line="653" />
+            <location filename="../core.py" line="664" />
             <source>No SQL statement</source>
             <translation>Pas d'instruction SQL</translation>
         </message>
         <message>
-            <location filename="../core.py" line="793" />
+            <location filename="../core.py" line="804" />
             <source>File</source>
             <translation>Fichier</translation>
         </message>
         <message>
-            <location filename="../core.py" line="799" />
+            <location filename="../core.py" line="810" />
             <source>Size</source>
             <translation>Taille</translation>
         </message>
         <message>
-            <location filename="../core.py" line="802" />
+            <location filename="../core.py" line="813" />
             <source>Modified</source>
             <translation>Modifié</translation>
         </message>
         <message>
-            <location filename="../core.py" line="809" />
+            <location filename="../core.py" line="820" />
             <source>Created</source>
             <translation>Créé</translation>
         </message>
         <message>
-            <location filename="../core.py" line="811" />
+            <location filename="../core.py" line="822" />
             <source>Storage format</source>
             <translation>Format de stockage</translation>
         </message>
         <message>
-            <location filename="../core.py" line="814" />
+            <location filename="../core.py" line="825" />
             <source>Writable</source>
             <translation>Modifiable</translation>
         </message>
         <message>
-            <location filename="../core.py" line="814" />
+            <location filename="../core.py" line="825" />
             <source>yes</source>
             <translation>oui</translation>
         </message>
         <message>
-            <location filename="../core.py" line="814" />
+            <location filename="../core.py" line="825" />
             <source>no (read-only file)</source>
             <translation>non (fichier en lecture seule)</translation>
         </message>
         <message>
-            <location filename="../core.py" line="816" />
+            <location filename="../core.py" line="827" />
             <source>Status</source>
             <translation>État</translation>
         </message>
         <message>
-            <location filename="../core.py" line="816" />
+            <location filename="../core.py" line="827" />
             <source>file not found</source>
             <translation>fichier introuvable</translation>
         </message>
         <message>
-            <location filename="../core.py" line="820" />
+            <location filename="../core.py" line="831" />
             <source>H2 version</source>
             <translation>Version de H2</translation>
         </message>
         <message>
-            <location filename="../core.py" line="820" />
+            <location filename="../core.py" line="831" />
             <source>H2GIS version</source>
             <translation>Version de H2GIS</translation>
         </message>
         <message>
-            <location filename="../core.py" line="828" />
+            <location filename="../core.py" line="839" />
             <source>Tables</source>
             <translation>Tables</translation>
         </message>
         <message>
-            <location filename="../core.py" line="828" />
+            <location filename="../core.py" line="839" />
             <source>{count} ({spatial} with geometry)</source>
             <translation>{count} ({spatial} avec géométrie)</translation>
         </message>
         <message>
-            <location filename="../core.py" line="830" />
+            <location filename="../core.py" line="841" />
             <location filename="../new_layer_dialog.py" line="76" />
             <location filename="../sql_dialog.py" line="456" />
             <source>Database</source>
             <translation>Base de données</translation>
         </message>
         <message>
-            <location filename="../core.py" line="830" />
+            <location filename="../core.py" line="841" />
             <source>cannot be opened: {error}</source>
             <translation>impossible à ouvrir : {error}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="954" />
+            <location filename="../core.py" line="965" />
             <source>Cannot save the password in the authentication database of QGIS</source>
             <translation>Impossible d'enregistrer le mot de passe dans la base d'authentification de QGIS</translation>
         </message>
@@ -843,22 +848,22 @@ La remplacer ? Ses données seront perdues.</translation>
             <translation>La table {table} a été créée mais ne peut pas être ouverte.</translation>
         </message>
         <message>
-            <location filename="../plugin.py" line="63" />
+            <location filename="../plugin.py" line="64" />
             <source>Create a table in a new or existing H2GIS database</source>
             <translation>Créer une table dans une base H2GIS nouvelle ou existante</translation>
         </message>
         <message>
-            <location filename="../plugin.py" line="67" />
+            <location filename="../plugin.py" line="68" />
             <source>Export to H2GIS…</source>
             <translation>Exporter vers H2GIS…</translation>
         </message>
         <message>
-            <location filename="../plugin.py" line="71" />
+            <location filename="../plugin.py" line="72" />
             <source>Install or Update the H2GIS Driver</source>
             <translation>Installer ou mettre à jour le pilote H2GIS</translation>
         </message>
         <message>
-            <location filename="../plugin.py" line="113" />
+            <location filename="../plugin.py" line="119" />
             <source>The H2GIS driver for GDAL {version} is not installed.
 Download and install it now?</source>
             <translation>Le pilote H2GIS pour GDAL {version} n'est pas installé.

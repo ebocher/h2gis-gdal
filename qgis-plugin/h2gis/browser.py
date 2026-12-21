@@ -21,15 +21,16 @@ from qgis.core import (
     QgsDataProvider,
     QgsErrorItem,
     QgsLayerItem,
+    QgsMapLayerType,
     QgsMimeDataUtils,
     QgsTask,
     QgsVectorLayer,
 )
-from qgis.gui import QgsDataItemGuiProvider, QgsPasswordLineEdit
+from qgis.gui import QgsBrowserTreeView, QgsDataItemGuiContext, QgsDataItemGuiProvider, QgsPasswordLineEdit
 from qgis.PyQt import sip
 import sys
 
-from qgis.PyQt.QtCore import QProcess, QUrl
+from qgis.PyQt.QtCore import QEvent, QObject, QProcess, QUrl
 from qgis.PyQt.QtGui import QDesktopServices, QIcon
 from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtWidgets import (
@@ -719,4 +720,95 @@ class GuiProvider(QgsDataItemGuiProvider):
                                     run, on_finished=finished)
         self.tasks.append(task)
         QgsApplication.taskManager().addTask(task)
+        return True
+
+
+def data_item(view, index):
+    """The data item of an index of a view of the Browser. The model of the view
+    is a proxy model of the browser model, without its QGIS type in Python."""
+    browser_model = view.browserModel()
+    if browser_model is None or not index.isValid():
+        return None
+    model = view.model()
+    while hasattr(model, "mapToSource"):
+        index, model = model.mapToSource(index), model.sourceModel()
+    return browser_model.dataItem(index)
+
+
+class FileDropFilter(QObject):
+    """
+    Files dragged from the file manager of the system (Shapefile, GeoPackage...)
+    onto a database of the Browser. The Browser of QGIS takes QGIS layers only
+    and refuses them: they are taken here, on the views of the Browser panels,
+    and imported as the layers dropped on a database (GuiProvider.handleDrop).
+    """
+
+    _EVENTS = (QEvent.DragEnter, QEvent.DragMove, QEvent.Drop)
+
+    def __init__(self, provider, iface):
+        super().__init__()
+        self.provider = provider
+        self.views = iface.mainWindow().findChildren(QgsBrowserTreeView)
+        for view in self.views:
+            view.viewport().installEventFilter(self)
+
+    def remove(self):
+        for view in self.views:
+            if not sip.isdeleted(view):
+                view.viewport().removeEventFilter(self)
+        self.views = []
+
+    @staticmethod
+    def _files(mime):
+        """The local files of a drag that has no QGIS layer, else []."""
+        if mime is None or not mime.hasUrls() or mime.hasFormat("application/x-vnd.qgis.qgis.uri"):
+            return []
+        return [url.toLocalFile() for url in mime.urls()
+                if url.isLocalFile() and os.path.isfile(url.toLocalFile())]
+
+    def _database(self, viewport, event):
+        """The item of the database under the cursor, or None."""
+        view = viewport.parent()
+        pos = event.position().toPoint() if hasattr(event, "position") else event.pos()
+        item = data_item(view, view.indexAt(pos))
+        return item if item is not None and self.provider.acceptDrop(item, QgsDataItemGuiContext()) else None
+
+    @staticmethod
+    def _layers(files):
+        """The vector layers of the files, as the URIs of a drag of QGIS layers."""
+        uris = []
+        for path in files:
+            sublayers = [s for s in QgsProviderRegistry.instance().querySublayers(path)
+                         if s.type() == QgsMapLayerType.VectorLayer]
+            for sublayer in sublayers:
+                uri = QgsMimeDataUtils.Uri()
+                uri.layerType, uri.providerKey, uri.uri = "vector", sublayer.providerKey(), sublayer.uri()
+                # The name of the file, or of the layer in a file of several layers
+                uri.name = sublayer.name() if len(sublayers) > 1 else os.path.splitext(os.path.basename(path))[0]
+                uris.append(uri)
+        return uris
+
+    def eventFilter(self, viewport, event):
+        if event.type() not in self._EVENTS:
+            return False
+        files = self._files(event.mimeData())
+        if not files:
+            return False  # QGIS layers, other data: the Browser handles them
+        if event.type() == QEvent.DragEnter:
+            event.acceptProposedAction()  # the moves then say where it can be dropped
+            return True
+        item = self._database(viewport, event)
+        if item is None:
+            event.ignore()
+            return True
+        if event.type() == QEvent.Drop:
+            uris = self._layers(files)
+            if not uris:
+                self.provider.plugin.iface.messageBar().pushWarning(
+                    "H2GIS", tr("No vector layer in {files}").format(
+                        files=", ".join(os.path.basename(f) for f in files)))
+            else:
+                self.provider.handleDrop(item, QgsDataItemGuiContext(), QgsMimeDataUtils.encodeUriList(uris),
+                                         event.dropAction())
+        event.acceptProposedAction()
         return True
