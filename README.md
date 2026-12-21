@@ -355,8 +355,6 @@ CALL QGIS_ADD_LAYER('GRID', NULL, '/home/me/grid.qml', 'Analysis');
 CALL QGIS_ZOOM_TO('Cells A', 'Analysis/Indicators');
 ```
 
-Elsewhere (DBeaver, H2GIS in Java, GDAL), H2 gives `Function "QGIS_ADD_LAYER" not found`.
-
 ## License
 
 This librairy and the QGIS plugin are distributed under LGPL 3.0.
