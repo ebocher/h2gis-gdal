@@ -269,15 +269,20 @@ class HelpTip(QFrame):
             self.link.setToolTip(url)
         self.adjustSize()
 
-    def show_near(self, top_left, line_height):
-        """Below the line of top_left (global), or above it if the screen has not the room below."""
+    def show_near(self, top_left, line_height, above=False):
+        """
+        Below the line of top_left (global), or above it: if asked (the list of
+        names goes below the line), or if the screen has not the room below.
+        """
         screen = QApplication.screenAt(top_left) or QApplication.primaryScreen()
         area = screen.availableGeometry()
         size = self.sizeHint()
         x = max(area.left(), min(top_left.x(), area.right() - size.width()))
-        y = top_left.y() + line_height + 2
-        if y + size.height() > area.bottom() and top_left.y() - size.height() - 2 >= area.top():
-            y = top_left.y() - size.height() - 2
+        below = top_left.y() + line_height + 2
+        over = top_left.y() - size.height() - 2
+        fits_below = below + size.height() <= area.bottom()
+        fits_above = over >= area.top()
+        y = over if fits_above and (above or not fits_below) else below
         self.move(x, y)
         self.show()
         self.raise_()
@@ -459,12 +464,15 @@ class Completer:
         if editor.isReadOnly():
             return
         word, line, start, matches = self.matches()
-        if (not force and len(word.lstrip('"')) < 2) or not matches \
+        # 2 letters to open the list; a list open (after a dot, a ( or Ctrl+Space) follows each letter
+        if (not force and len(word.lstrip('"')) < 2 and not editor.isListActive()) or not matches \
                 or (len(matches) == 1 and matches[0][0].upper() == word.upper()):
             if editor.isListActive():
                 editor.cancelList()
             return
         self.replace = (line, start)
+        if editor.isListActive():  # a list shown again: the one shown closed (else its window stays)
+            editor.cancelList()
         text = SEPARATOR.join(item + (TYPE_SEPARATOR + str(kind) if kind in ICONS else "") for item, kind in matches)
         editor.SendScintilla(QsciScintilla.SCI_USERLISTSHOW, LIST_ID, text.encode("utf-8"))
 
@@ -522,16 +530,18 @@ class Completer:
             return
         found = self.help(match.group(1))
         if found:
-            self._show_tip(editor.positionFromLineIndex(line, index), found, "call")
+            # above the line: the list of the names for the arguments goes below it
+            self._show_tip(editor.positionFromLineIndex(line, index), found, "call", above=True)
             self.tip_place = (line, index)
+            self.show(force=True)
 
-    def _show_tip(self, position, found, why):
+    def _show_tip(self, position, found, why, above=False):
         editor = self.editor
         x = editor.SendScintilla(QsciScintilla.SCI_POINTXFROMPOSITION, 0, position)
         y = editor.SendScintilla(QsciScintilla.SCI_POINTYFROMPOSITION, 0, position)
         line_height = editor.SendScintilla(QsciScintilla.SCI_TEXTHEIGHT, 0)
         self.popup.set_help(*found)
-        self.popup.show_near(editor.viewport().mapToGlobal(QPoint(x, y)), line_height)
+        self.popup.show_near(editor.viewport().mapToGlobal(QPoint(x, y)), line_height, above)
         self.tip = why
 
     def _cancel_tip(self):
