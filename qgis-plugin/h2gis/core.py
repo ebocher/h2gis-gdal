@@ -317,12 +317,13 @@ def _count_multi(gpkg):
 
 
 def export_layer(layer, path, table, user=DEFAULT_USER, password="", overwrite=True,
-                 transform_context=None, feedback=None, *, extra=()):
+                 transform_context=None, feedback=None, geometry_name="THE_GEOM", *, extra=()):
     """
     Copy a QGIS vector layer into a table of a database (created if needed),
     and return the name of the table. The layer, of any provider, is written
     to a GeoPackage first, then copied by GDAL into the database opened with
-    its user and password.
+    its user and password. The geometry column is named geometry_name
+    (THE_GEOM, as in H2GIS), not as in the GeoPackage (geom).
     """
     ds = open_database(path, user, password, update=True, create=True, extra=extra)
     if not overwrite and _find_layer(ds, table) >= 0:
@@ -340,8 +341,10 @@ def export_layer(layer, path, table, user=DEFAULT_USER, password="", overwrite=T
             raise H2GISError(tr("Cannot read {layer}: {error}").format(layer=layer.name(), error=message))
         if feedback is not None and feedback.isCanceled():
             raise H2GISError(tr("Canceled"))
-        translate = {"layers": ["layer"], "layerName": table, "accessMode": "overwrite"}
-        multi = _count_multi(gpkg)
+        translate = {"layers": ["layer"], "layerName": table, "accessMode": "overwrite",
+                     # else GDAL names the column as in the GeoPackage
+                     "layerCreationOptions": [f"GEOMETRY_NAME={geometry_name}"]}
+        multi = _count_multi(gpkg) if layer.isSpatial() else 0
         if multi and not QgsWkbTypes.isMultiType(layer.wkbType()):
             # A Polygon (Line) layer of QGIS may hold MultiPolygons
             # (MultiLineStrings), that a POLYGON column of H2GIS refuses: the
@@ -486,6 +489,49 @@ def cancel_session(path, session_id, user=DEFAULT_USER, password="", *, extra=()
 def is_canceled(error):
     """True for the error of a statement stopped by cancel_session()."""
     return "canceled" in str(error).lower() or "90107" in str(error) or "57014" in str(error)
+
+
+def schema_names(path, user=DEFAULT_USER, password="", *, extra=()):
+    """
+    The names of a database for the completion of SQL, read in its
+    INFORMATION_SCHEMA with one connection: {"tables": [(schema, table)],
+    "columns": {(schema, table): [column]}, "column_types": {(schema, table,
+    column): type of H2}, "functions": [name], "routines": {name: {"type":
+    "FUNCTION" or "PROCEDURE", "remarks": description, "signatures":
+    [((type of each parameter), type returned)], "source": Java class and
+    method of the function}}}.
+    """
+    session = Session(path, user, password, extra=extra)
+    try:
+        def rows(sql):
+            return session.execute(sql, limit=1000000)["rows"]
+
+        tables = [tuple(r) for r in rows(
+            "SELECT TABLE_SCHEMA, TABLE_NAME FROM INFORMATION_SCHEMA.TABLES "
+            "WHERE TABLE_SCHEMA <> 'INFORMATION_SCHEMA'")]
+        columns, column_types = {}, {}
+        for schema, table, column, data_type in rows(
+                "SELECT TABLE_SCHEMA, TABLE_NAME, COLUMN_NAME, DATA_TYPE FROM INFORMATION_SCHEMA.COLUMNS "
+                "WHERE TABLE_SCHEMA <> 'INFORMATION_SCHEMA' ORDER BY ORDINAL_POSITION"):
+            columns.setdefault((schema, table), []).append(column)
+            column_types[(schema, table, column)] = data_type or ""
+        parameters = {}
+        for specific, data_type in rows("SELECT SPECIFIC_NAME, DATA_TYPE FROM INFORMATION_SCHEMA.PARAMETERS "
+                                        "ORDER BY SPECIFIC_NAME, ORDINAL_POSITION"):
+            parameters.setdefault(specific, []).append(data_type or "")
+        routines = {}
+        for specific, name, kind, result, remarks, source in rows(
+                "SELECT SPECIFIC_NAME, ROUTINE_NAME, ROUTINE_TYPE, DATA_TYPE, REMARKS, EXTERNAL_NAME "
+                "FROM INFORMATION_SCHEMA.ROUTINES ORDER BY SPECIFIC_NAME"):
+            routine = routines.setdefault(name, {"type": kind or "FUNCTION", "remarks": remarks or "",
+                                                 "signatures": [], "source": source or ""})
+            signature = (tuple(parameters.get(specific, [])), result or "")
+            if signature not in routine["signatures"]:  # variants of the same types: once
+                routine["signatures"].append(signature)
+        return {"tables": tables, "columns": columns, "column_types": column_types,
+                "functions": sorted(routines), "routines": routines}
+    finally:
+        session.close()
 
 
 def database_info(path, user=DEFAULT_USER, password="", *, extra=()):

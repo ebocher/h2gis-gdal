@@ -1,7 +1,7 @@
 [general]
 name=H2GIS
 qgisMinimumVersion=3.22
-description=Create, open and edit H2GIS spatial databases (.mv.db), as GeoPackage
+description=Create, open and edit H2GIS spatial databases (.mv.db)
 about=H2GIS databases in QGIS, with the H2GIS driver for GDAL, downloaded and installed by the plugin for the GDAL version of QGIS (Linux, Windows, macOS with conda).
  - Layer > Create Layer > New H2GIS Layer...: a table in a new or existing database
  - Browser > H2GIS: the databases, their tables, drag and drop of layers into a database

@@ -20,6 +20,7 @@ import time
 
 from qgis.core import Qgis, QgsApplication, QgsMessageLog, QgsMimeDataUtils, QgsSettings, QgsTask
 from qgis.gui import QgsCodeEditorSQL, QgsDockWidget
+from qgis.PyQt import sip
 from qgis.PyQt.Qsci import QsciScintilla
 from qgis.PyQt.QtCore import QEvent, QObject, Qt, QTimer, pyqtSignal
 from qgis.PyQt.QtGui import QColor, QIcon, QKeySequence
@@ -44,7 +45,7 @@ from qgis.PyQt.QtWidgets import (
     QWidget,
 )
 
-from . import core, layers
+from . import completion, core, layers
 from .i18n import tr
 
 ICON = os.path.join(os.path.dirname(__file__), "icon.png")
@@ -288,6 +289,16 @@ class SqlEditor(QgsCodeEditorSQL):
         return super().event(event)
 
     def keyPressEvent(self, event):
+        completer = getattr(self, "completer", None)
+        if event.key() == Qt.Key_Escape and completer is not None and completer.tip_visible():
+            completer._cancel_tip()  # the help of a function closed
+            event.accept()
+            return
+        if event.key() == Qt.Key_Space and event.modifiers() & Qt.ControlModifier:
+            if getattr(self, "completer", None) is not None:
+                self.completer.show(force=True)  # the list of names, at once
+            event.accept()
+            return
         action = self._action_of(event)
         if action is not None:
             action.trigger()
@@ -405,11 +416,38 @@ class ScriptTask(QgsTask):
         self.done(self)
 
 
+class NamesTask(QgsTask):
+    """The names of a database for the completion (core.schema_names), out of the main thread."""
+
+    def __init__(self, connection, done):
+        flags = QgsTask.Flags()
+        if hasattr(QgsTask, "Hidden"):  # QGIS 3.26: not shown in the task manager
+            flags |= QgsTask.Hidden
+        super().__init__(tr("H2GIS — names of {database}").format(database=connection.name), flags)
+        self.connection = connection
+        self.account = connection.account()
+        self.done = done
+        self.names = None
+
+    def run(self):
+        try:
+            self.names = core.schema_names(self.connection.path, **self.account)
+        except core.H2GISError:
+            return False
+        return True
+
+    def finished(self, result):
+        self.done(self)
+
+
 class SqlPanel(QWidget):
     def __init__(self, name=None, sql="", on_changed=None, parent=None):
         super().__init__(parent)
         self.on_changed = on_changed  # called with the connection name after a statement
         self.task = None  # the script running
+        self.names_task = None  # the names of the database loading, for the completion
+        self.names_pending = False
+        self.names = None
         self.file_path = None  # the .sql file of the script, once opened or saved
         layout = QVBoxLayout(self)
         layout.setContentsMargins(4, 4, 4, 4)
@@ -463,6 +501,9 @@ class SqlPanel(QWidget):
         self.editor.setMarkerBackgroundColor(QColor("#fdf0d5"), self.stop_marker)
         self.editor.textChanged.connect(self._clear_highlight)
         self.name_drop = NameDrop(self.editor)  # tables and columns dragged from the Browser
+        # The names of the database by the context of the word typed
+        self.completer = completion.Completer(self.editor, layers.procedures_help(), quote_name)
+        self.editor.completer = self.completer
         top_layout.addWidget(self.editor)
 
         # The error of the last run, or its stop, under the editor (hidden otherwise)
@@ -605,21 +646,49 @@ class SqlPanel(QWidget):
         selected = bool(self.editor.selectedText().strip())
         self.execute_button.setText(tr("Execute Selection") if selected else tr("Execute Script"))
 
+    def database_changed(self, name):
+        """Tables or columns of a database changed (in the Browser): the names of the completion again."""
+        connection = self.connection
+        if connection is not None and connection.name == name:
+            self._completion()
+
     def _completion(self):
-        """Table and column names for the completion of the editor."""
-        try:
-            account = self.connection.account()
-            tables = core.list_tables(self.connection.path, **account)
-            names = [t for t, _ in tables]
-            fields = []
-            for table in names:
-                columns = core.table_columns(self.connection.path, table, **account)
-                fields += [n for n, *_ in columns["fields"]] + [n for n, *_ in columns["geometries"]]
-            if hasattr(self.editor, "setTableNames"):
-                self.editor.setTableNames(names)
-            self.editor.setFieldNames(sorted(set(fields)))
-        except core.H2GISError:
-            pass
+        """
+        Load the names of the database for the completion of the editor, in a
+        task: one at a time, the last request done after the one running.
+        """
+        connection = self.connection
+        if connection is None:
+            return
+        if self.names_task is not None:
+            self.names_pending = True
+            return
+        self.names_task = NamesTask(connection, self._names_loaded)
+        QgsApplication.taskManager().addTask(self.names_task)
+
+    def _names_loaded(self, task):
+        if sip.isdeleted(self):
+            return
+        self.names_task = None
+        connection = self.connection
+        if task.names is not None and connection is not None and connection.path == task.connection.path:
+            self._apply_names(task.names)
+        if self.names_pending:
+            self.names_pending = False
+            self._completion()
+
+    def _apply_names(self, names):
+        """The tables, columns and functions of the database in the completion of the editor."""
+        self.names = names
+        tables = set()
+        for schema, table in names["tables"]:
+            name = quote_name(table)
+            tables.add(name if schema == "PUBLIC" else quote_name(schema) + "." + name)
+        columns = {quote_name(column) for cols in names["columns"].values() for column in cols}
+        self.editor.setFieldNames(sorted(tables | columns))
+        if hasattr(self.editor, "setExtraKeywords"):  # QGIS 3.22
+            self.editor.setExtraKeywords(names["functions"] + [layers.ADD, layers.REMOVE, layers.ZOOM])
+        self.completer.set_names(names)  # the names are highlighted above, and listed by the completer
 
     # Scripts in files
 
@@ -874,6 +943,8 @@ class SqlPanel(QWidget):
         seconds = time.time() - self.started
         self._set_running(False)
         self.task = None
+        if task.changed:
+            self._completion()  # a table or a column may have been created or deleted
         if task.changed and self.on_changed is not None:
             self.on_changed(connection.name)  # a table may have been created or deleted
         if task.error is not None:

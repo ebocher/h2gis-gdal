@@ -1,6 +1,6 @@
 """
 The H2GIS plugin: installs and loads the H2GIS driver for GDAL, and adds
-- Layer > Create Layer > New H2GIS Layer..., as for GeoPackage;
+- Layer > Create Layer > New H2GIS Layer...;
 - an H2GIS entry in the Browser (databases, tables, drag and drop);
 - Export to H2GIS... in the context menu of the vector layers;
 - the H2GIS algorithms of Processing;
