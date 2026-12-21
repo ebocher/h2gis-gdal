@@ -75,7 +75,7 @@
         </message>
         <message>
             <location filename="../browser.py" line="316" />
-            <location filename="../core.py" line="563" />
+            <location filename="../core.py" line="818" />
             <location filename="../new_layer_dialog.py" line="135" />
             <location filename="../processing_provider.py" line="64" />
             <source>User</source>
@@ -320,194 +320,216 @@ Ses valeurs seront perdues.</translation>
         </message>
         <message>
             <location filename="../completion.py" line="268" />
-            <location filename="../completion.py" line="510" />
+            <location filename="../completion.py" line="518" />
             <source>Improve</source>
             <translation>Améliorer</translation>
         </message>
         <message>
-            <location filename="../core.py" line="131" />
+            <location filename="../core.py" line="128" />
             <source>The H2GIS driver for GDAL is not loaded</source>
             <translation>Le pilote H2GIS pour GDAL n'est pas chargé</translation>
         </message>
         <message>
-            <location filename="../core.py" line="137" />
+            <location filename="../core.py" line="134" />
             <source>The directory {directory} does not exist</source>
             <translation>Le dossier {directory} n'existe pas</translation>
         </message>
         <message>
-            <location filename="../core.py" line="179" />
+            <location filename="../core.py" line="176" />
             <source>No table {table}</source>
             <translation>Pas de table {table}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="223" />
+            <location filename="../core.py" line="220" />
             <source>The column {column} already exists in {table}</source>
             <translation>La colonne {column} existe déjà dans {table}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="243" />
+            <location filename="../core.py" line="240" />
             <source>No column {column} in {table}</source>
             <translation>Pas de colonne {column} dans {table}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="254" />
+            <location filename="../core.py" line="251" />
             <source>No table {table} in {path}</source>
             <translation>Pas de table {table} dans {path}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="257" />
+            <location filename="../core.py" line="254" />
             <source>Cannot delete the table {table}</source>
             <translation>Impossible de supprimer la table {table}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="263" />
+            <location filename="../core.py" line="260" />
             <source>Text (string)</source>
             <translation>Texte (chaîne de caractères)</translation>
         </message>
         <message>
-            <location filename="../core.py" line="264" />
+            <location filename="../core.py" line="261" />
             <source>Whole number (integer)</source>
             <translation>Nombre entier (entier)</translation>
         </message>
         <message>
-            <location filename="../core.py" line="265" />
+            <location filename="../core.py" line="262" />
             <source>Whole number (integer 64 bit)</source>
             <translation>Nombre entier (entier 64 bits)</translation>
         </message>
         <message>
-            <location filename="../core.py" line="266" />
+            <location filename="../core.py" line="263" />
             <source>Decimal number (real)</source>
             <translation>Nombre décimal (réel)</translation>
         </message>
         <message>
-            <location filename="../core.py" line="267" />
+            <location filename="../core.py" line="264" />
             <source>Date</source>
             <translation>Date</translation>
         </message>
         <message>
-            <location filename="../core.py" line="268" />
+            <location filename="../core.py" line="265" />
             <source>Date and time</source>
             <translation>Date et heure</translation>
         </message>
         <message>
-            <location filename="../core.py" line="269" />
+            <location filename="../core.py" line="266" />
             <source>Boolean</source>
             <translation>Booléen</translation>
         </message>
         <message>
-            <location filename="../core.py" line="298" />
+            <location filename="../core.py" line="295" />
             <source>Cannot create the field {field}</source>
             <translation>Impossible de créer le champ {field}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="329" />
+            <location filename="../core.py" line="378" />
             <source>The table {table} already exists in {path}</source>
             <translation>La table {table} existe déjà dans {path}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="340" />
-            <source>Cannot read {layer}: {error}</source>
-            <translation>Impossible de lire {layer} : {error}</translation>
+            <location filename="../core.py" line="381" />
+            <source>Cannot replace the table {table}</source>
+            <translation>Impossible de remplacer la table {table}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="342" />
+            <location filename="../core.py" line="391" />
+            <source>Cannot create the table {table}</source>
+            <translation>Impossible de créer la table {table}</translation>
+        </message>
+        <message>
+            <location filename="../core.py" line="406" />
+            <source>Cannot add the field {field}</source>
+            <translation>Impossible d'ajouter le champ {field}</translation>
+        </message>
+        <message>
+            <location filename="../core.py" line="452" />
+            <source>Cannot write the object {fid}</source>
+            <translation>Impossible d'écrire l'objet {fid}</translation>
+        </message>
+        <message>
+            <location filename="../core.py" line="492" />
+            <source>Cannot read {layer}</source>
+            <translation>Impossible de lire {layer}</translation>
+        </message>
+        <message>
+            <location filename="../core.py" line="494" />
+            <location filename="../core.py" line="498" />
+            <location filename="../core.py" line="423" />
             <source>Canceled</source>
             <translation>Annulé</translation>
         </message>
         <message>
-            <location filename="../core.py" line="351" />
+            <location filename="../core.py" line="547" />
             <source>{layer}: {count} Multi geometries in a {type} layer: the table {table} is Multi, to hold them</source>
             <translation>{layer} : {count} géométries Multi dans une couche {type} : la table {table} est Multi pour pouvoir les contenir</translation>
         </message>
         <message>
-            <location filename="../core.py" line="398" />
+            <location filename="../core.py" line="653" />
             <source>No SQL statement</source>
             <translation>Pas d'instruction SQL</translation>
         </message>
         <message>
-            <location filename="../core.py" line="538" />
+            <location filename="../core.py" line="793" />
             <source>File</source>
             <translation>Fichier</translation>
         </message>
         <message>
-            <location filename="../core.py" line="544" />
+            <location filename="../core.py" line="799" />
             <source>Size</source>
             <translation>Taille</translation>
         </message>
         <message>
-            <location filename="../core.py" line="547" />
+            <location filename="../core.py" line="802" />
             <source>Modified</source>
             <translation>Modifié</translation>
         </message>
         <message>
-            <location filename="../core.py" line="554" />
+            <location filename="../core.py" line="809" />
             <source>Created</source>
             <translation>Créé</translation>
         </message>
         <message>
-            <location filename="../core.py" line="556" />
+            <location filename="../core.py" line="811" />
             <source>Storage format</source>
             <translation>Format de stockage</translation>
         </message>
         <message>
-            <location filename="../core.py" line="559" />
+            <location filename="../core.py" line="814" />
             <source>Writable</source>
             <translation>Modifiable</translation>
         </message>
         <message>
-            <location filename="../core.py" line="559" />
+            <location filename="../core.py" line="814" />
             <source>yes</source>
             <translation>oui</translation>
         </message>
         <message>
-            <location filename="../core.py" line="559" />
+            <location filename="../core.py" line="814" />
             <source>no (read-only file)</source>
             <translation>non (fichier en lecture seule)</translation>
         </message>
         <message>
-            <location filename="../core.py" line="561" />
+            <location filename="../core.py" line="816" />
             <source>Status</source>
             <translation>État</translation>
         </message>
         <message>
-            <location filename="../core.py" line="561" />
+            <location filename="../core.py" line="816" />
             <source>file not found</source>
             <translation>fichier introuvable</translation>
         </message>
         <message>
-            <location filename="../core.py" line="565" />
+            <location filename="../core.py" line="820" />
             <source>H2 version</source>
             <translation>Version de H2</translation>
         </message>
         <message>
-            <location filename="../core.py" line="565" />
+            <location filename="../core.py" line="820" />
             <source>H2GIS version</source>
             <translation>Version de H2GIS</translation>
         </message>
         <message>
-            <location filename="../core.py" line="573" />
+            <location filename="../core.py" line="828" />
             <source>Tables</source>
             <translation>Tables</translation>
         </message>
         <message>
-            <location filename="../core.py" line="573" />
+            <location filename="../core.py" line="828" />
             <source>{count} ({spatial} with geometry)</source>
             <translation>{count} ({spatial} avec géométrie)</translation>
         </message>
         <message>
-            <location filename="../core.py" line="575" />
+            <location filename="../core.py" line="830" />
             <location filename="../new_layer_dialog.py" line="76" />
             <location filename="../sql_dialog.py" line="456" />
             <source>Database</source>
             <translation>Base de données</translation>
         </message>
         <message>
-            <location filename="../core.py" line="575" />
+            <location filename="../core.py" line="830" />
             <source>cannot be opened: {error}</source>
             <translation>impossible à ouvrir : {error}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="699" />
+            <location filename="../core.py" line="954" />
             <source>Cannot save the password in the authentication database of QGIS</source>
             <translation>Impossible d'enregistrer le mot de passe dans la base d'authentification de QGIS</translation>
         </message>
@@ -1201,6 +1223,10 @@ Utilisateur et mot de passe : l'administrateur d'une nouvelle base, ou ceux d'un
             <location filename="../sql_dialog.py" line="1169" />
             <source>A script is running. Stop it?</source>
             <translation>Un script est en cours d'exécution. L'arrêter ?</translation>
+        </message>
+        <message>
+            <source>Cannot read {layer}: {error}</source>
+            <translation type="vanished">Impossible de lire {layer} : {error}</translation>
         </message>
         <message>
             <source>Add a layer to the QGIS project: source is a query (a read-only layer, run again when it is drawn) or a table name; style a .qml file; group the group of the layer ("A/B" for a group in a group). A layer of the same name in the same group is replaced.</source>
