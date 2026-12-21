@@ -289,6 +289,11 @@ class SqlEditor(QgsCodeEditorSQL):
         return super().event(event)
 
     def keyPressEvent(self, event):
+        completer = getattr(self, "completer", None)
+        if event.key() == Qt.Key_Escape and completer is not None and completer.tip_visible():
+            completer._cancel_tip()  # the help of a function closed
+            event.accept()
+            return
         if event.key() == Qt.Key_Space and event.modifiers() & Qt.ControlModifier:
             if getattr(self, "completer", None) is not None:
                 self.completer.show(force=True)  # the list of names, at once
@@ -497,7 +502,7 @@ class SqlPanel(QWidget):
         self.editor.textChanged.connect(self._clear_highlight)
         self.name_drop = NameDrop(self.editor)  # tables and columns dragged from the Browser
         # The names of the database by the context of the word typed
-        self.completer = completion.Completer(self.editor, [layers.ADD, layers.REMOVE, layers.ZOOM], quote_name)
+        self.completer = completion.Completer(self.editor, layers.procedures_help(), quote_name)
         self.editor.completer = self.completer
         top_layout.addWidget(self.editor)
 

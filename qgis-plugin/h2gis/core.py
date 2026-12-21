@@ -492,7 +492,11 @@ def schema_names(path, user=DEFAULT_USER, password="", *, extra=()):
     """
     The names of a database for the completion of SQL, read in its
     INFORMATION_SCHEMA with one connection: {"tables": [(schema, table)],
-    "columns": {(schema, table): [column]}, "functions": [name]}.
+    "columns": {(schema, table): [column]}, "column_types": {(schema, table,
+    column): type of H2}, "functions": [name], "routines": {name: {"type":
+    "FUNCTION" or "PROCEDURE", "remarks": description, "signatures":
+    [((type of each parameter), type returned)], "source": Java class and
+    method of the function}}}.
     """
     session = Session(path, user, password, extra=extra)
     try:
@@ -502,13 +506,27 @@ def schema_names(path, user=DEFAULT_USER, password="", *, extra=()):
         tables = [tuple(r) for r in rows(
             "SELECT TABLE_SCHEMA, TABLE_NAME FROM INFORMATION_SCHEMA.TABLES "
             "WHERE TABLE_SCHEMA <> 'INFORMATION_SCHEMA'")]
-        columns = {}
-        for schema, table, column in rows(
-                "SELECT TABLE_SCHEMA, TABLE_NAME, COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS "
+        columns, column_types = {}, {}
+        for schema, table, column, data_type in rows(
+                "SELECT TABLE_SCHEMA, TABLE_NAME, COLUMN_NAME, DATA_TYPE FROM INFORMATION_SCHEMA.COLUMNS "
                 "WHERE TABLE_SCHEMA <> 'INFORMATION_SCHEMA' ORDER BY ORDINAL_POSITION"):
             columns.setdefault((schema, table), []).append(column)
-        functions = sorted({r[0] for r in rows("SELECT DISTINCT ROUTINE_NAME FROM INFORMATION_SCHEMA.ROUTINES")})
-        return {"tables": tables, "columns": columns, "functions": functions}
+            column_types[(schema, table, column)] = data_type or ""
+        parameters = {}
+        for specific, data_type in rows("SELECT SPECIFIC_NAME, DATA_TYPE FROM INFORMATION_SCHEMA.PARAMETERS "
+                                        "ORDER BY SPECIFIC_NAME, ORDINAL_POSITION"):
+            parameters.setdefault(specific, []).append(data_type or "")
+        routines = {}
+        for specific, name, kind, result, remarks, source in rows(
+                "SELECT SPECIFIC_NAME, ROUTINE_NAME, ROUTINE_TYPE, DATA_TYPE, REMARKS, EXTERNAL_NAME "
+                "FROM INFORMATION_SCHEMA.ROUTINES ORDER BY SPECIFIC_NAME"):
+            routine = routines.setdefault(name, {"type": kind or "FUNCTION", "remarks": remarks or "",
+                                                 "signatures": [], "source": source or ""})
+            signature = (tuple(parameters.get(specific, [])), result or "")
+            if signature not in routine["signatures"]:  # variants of the same types: once
+                routine["signatures"].append(signature)
+        return {"tables": tables, "columns": columns, "column_types": column_types,
+                "functions": sorted(routines), "routines": routines}
     finally:
         session.close()
 

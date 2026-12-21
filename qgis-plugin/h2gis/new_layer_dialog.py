@@ -1,5 +1,5 @@
 """
-"New H2GIS Layer" dialog, like the "New GeoPackage Layer" dialog of QGIS: it
+"New H2GIS Layer" dialog : it
 creates a table, and the database when it does not exist, then adds the
 layer to the project.
 
@@ -97,7 +97,7 @@ class NewLayerDialog(QDialog):
         self.geometry.currentIndexChanged.connect(self._geometry_changed)
         layout.addLayout(form)
 
-        # New field, as in the GeoPackage dialog
+        # New field
         fields_box = QGroupBox(tr("New Field"))
         fields_form = QFormLayout(fields_box)
         self.field_name = QLineEdit()
@@ -229,7 +229,7 @@ class NewLayerDialog(QDialog):
                                                  "(Database > H2GIS > Install or Update the H2GIS Driver)."))
             return
         if self.field_name.text().strip():
-            self._add_field()  # a field typed but not added yet, as in the GeoPackage dialog
+            self._add_field()
         path = core.database_path(self.database.filePath())
         table = self.table.text().strip()
         user = self.user.text().strip() or core.DEFAULT_USER

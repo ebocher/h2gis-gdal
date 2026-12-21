@@ -1,5 +1,5 @@
 """
-The H2GIS entry of the QGIS Browser, like the GeoPackage one: the saved
+The H2GIS entry of the QGIS Browser. It proposes the features : the saved
 databases (connections), their tables, a context menu (new database, new
 table, delete a table, connection settings) and the import of the layers
 dropped on a database.

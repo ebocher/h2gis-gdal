@@ -412,3 +412,22 @@ def zoom_to(connection, account, arguments):
         canvas.setExtent(extent)
     canvas.refresh()
     return None
+
+
+def procedures_help():
+    """
+    {name: (signature, description)} of the QGIS_... procedures, for the help of
+    the SQL editor: in English, as the descriptions of the functions of H2GIS.
+    """
+    return {
+        ADD: ("QGIS_ADD_LAYER(source [, name [, style [, group]]])",
+              "Add a layer to the QGIS project: source is a query (a read-only layer, run again when it is "
+              "drawn) or a table name; style a .qml file; group the group of the layer (\"A/B\" for a group "
+              "in a group). A layer of the same name in the same group is replaced."),
+        REMOVE: ("QGIS_REMOVE_LAYER(name [, group])",
+                 "Remove the layers of the name from the group, or from all the project without group; "
+                 "with NULL as name, the group and its layers."),
+        ZOOM: ("QGIS_ZOOM_TO(target [, group])",
+               "Zoom the map to the layers of the name (in the group), to all the layers of a group (NULL as "
+               "name), or to the geometries of a query."),
+    }
