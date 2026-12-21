@@ -297,9 +297,9 @@ def create_table(path, table, geometry_type, crs_wkt, fields, user=DEFAULT_USER,
     ds = None
     return created
 
-# objects written by transaction, when a layer is exported
-# 50 000 is hudge but a good balance to avoid multiple writes on disk
-BATCH = 50000
+
+BATCH = 50000  # objects written by transaction, when a layer is exported
+
 # The OGR type of the fields of QGIS, by the name of their type (QVariant)
 _FIELD_TYPES = {"int": ogr.OFTInteger, "uint": ogr.OFTInteger64, "qlonglong": ogr.OFTInteger64,
                 "qulonglong": ogr.OFTInteger64, "double": ogr.OFTReal, "bool": ogr.OFTInteger,

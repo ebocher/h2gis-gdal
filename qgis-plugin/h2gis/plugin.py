@@ -19,7 +19,7 @@ from qgis.PyQt.QtWidgets import QAction, QMessageBox
 
 from . import core, i18n
 from .i18n import tr
-from .browser import FileDropFilter, GuiProvider, ItemProvider, refresh_browser
+from .browser import BrowserViewFilter, GuiProvider, ItemProvider, refresh_browser
 from .driver import DriverManager
 from .new_layer_dialog import NewLayerDialog
 from .processing_provider import H2GISProvider
@@ -83,8 +83,8 @@ class H2GISPlugin:
         QgsApplication.dataItemProviderRegistry().addProvider(self.item_provider)
         self.gui_provider = GuiProvider(self)
         QgsGui.dataItemGuiProviderRegistry().addProvider(self.gui_provider)
-        # Files of the file manager dropped on a database of the Browser
-        self.file_drop = FileDropFilter(self.gui_provider, self.iface)
+        # Files of the file manager dropped on a database of the Browser, Delete key on tables
+        self.file_drop = BrowserViewFilter(self.gui_provider, self.iface)
 
         self.driver.on_loaded.append(lambda: refresh_browser(self.iface))
         # After the start of QGIS: the message bar shows the offers

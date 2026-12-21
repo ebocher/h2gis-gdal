@@ -162,164 +162,201 @@
         </message>
         <message>
             <location filename="../browser.py" line="461" />
+            <source>New Database…</source>
+            <translation>Nouvelle base de données…</translation>
+        </message>
+        <message>
+            <location filename="../browser.py" line="462" />
             <source>Add an Existing Database…</source>
             <translation>Ajouter une base existante…</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="464" />
+            <location filename="../browser.py" line="465" />
             <source>New Table…</source>
             <translation>Nouvelle table…</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="465" />
-            <location filename="../browser.py" line="483" />
+            <location filename="../browser.py" line="466" />
+            <location filename="../browser.py" line="484" />
             <source>Execute SQL…</source>
             <translation>Exécuter du SQL…</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="467" />
+            <location filename="../browser.py" line="468" />
             <source>Refresh</source>
             <translation>Rafraîchir</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="469" />
+            <location filename="../browser.py" line="470" />
             <source>Show in Files</source>
             <translation>Afficher dans le gestionnaire de fichiers</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="470" />
+            <location filename="../browser.py" line="471" />
             <source>File Properties…</source>
             <translation>Propriétés du fichier…</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="472" />
+            <location filename="../browser.py" line="473" />
             <source>Database Account…</source>
             <translation>Connexion à la base…</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="473" />
+            <location filename="../browser.py" line="474" />
             <source>Remove Connection</source>
             <translation>Supprimer la connexion</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="478" />
+            <location filename="../browser.py" line="479" />
             <source>Delete Column {column}…</source>
             <translation>Supprimer la colonne {column}…</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="480" />
-            <location filename="../browser.py" line="485" />
+            <location filename="../browser.py" line="481" />
+            <location filename="../browser.py" line="486" />
             <source>Add Column…</source>
             <translation>Ajouter une colonne…</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="487" />
+            <location filename="../browser.py" line="490" />
+            <source>Delete {count} Tables…</source>
+            <translation>Supprimer {count} tables…</translation>
+        </message>
+        <message>
+            <location filename="../browser.py" line="493" />
             <source>Delete Table {table}…</source>
             <translation>Supprimer la table {table}…</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="492" />
+            <location filename="../browser.py" line="499" />
             <source>Add an H2GIS Database</source>
             <translation>Ajouter une base H2GIS</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="493" />
+            <location filename="../browser.py" line="500" />
+            <location filename="../browser.py" line="599" />
             <location filename="../new_layer_dialog.py" line="71" />
             <location filename="../processing_provider.py" line="71" />
             <source>H2GIS database (*.mv.db)</source>
             <translation>Base H2GIS (*.mv.db)</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="499" />
+            <location filename="../browser.py" line="506" />
             <source>{path} is already the connection {name}.</source>
             <translation>{path} est déjà la connexion {name}.</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="505" />
+            <location filename="../browser.py" line="512" />
             <source>{database} does not open with the default account (sa, empty password): give its user and password.</source>
             <translation>{database} ne s'ouvre pas avec la connexion par défaut (sa, mot de passe vide) : indiquez son utilisateur et son mot de passe.</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="538" />
+            <location filename="../browser.py" line="545" />
             <source>Remove the connection {name}?
 The database file is not deleted.</source>
             <translation>Supprimer la connexion {name} ?
 Le fichier de la base n'est pas supprimé.</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="549" />
+            <location filename="../browser.py" line="568" />
             <source>Delete the table {table} of {name}?
 Its data will be lost.</source>
             <translation>Supprimer la table {table} de {name} ?
 Ses données seront perdues.</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="557" />
+            <location filename="../browser.py" line="574" />
+            <source>Delete these {count} tables?
+{tables}
+Their data will be lost.</source>
+            <translation>Supprimer ces {count} tables ?
+{tables}
+Leurs données seront perdues.</translation>
+        </message>
+        <message>
+            <location filename="../browser.py" line="588" />
             <source>Cannot delete the table {table}:
 {error}</source>
             <translation>Impossible de supprimer la table {table} :
 {error}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="619" />
+            <location filename="../browser.py" line="598" />
+            <source>New H2GIS Database</source>
+            <translation>Nouvelle base de données H2GIS</translation>
+        </message>
+        <message>
+            <location filename="../browser.py" line="604" />
+            <source>{path} exists: add it with Add an Existing Database.</source>
+            <translation>{path} existe : ajoutez-la avec Ajouter une base existante.</translation>
+        </message>
+        <message>
+            <location filename="../browser.py" line="612" />
+            <source>Cannot create the database {path}:
+{error}</source>
+            <translation>Impossible de créer la base de données {path} :
+{error}</translation>
+        </message>
+        <message>
+            <location filename="../browser.py" line="675" />
             <source>Stop the editing of {layers} first: it shows the table {table}.</source>
             <translation>Arrêtez d'abord l'édition de {layers} : cette couche affiche la table {table}.</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="643" />
+            <location filename="../browser.py" line="699" />
             <source>Cannot add the column {column}:
 {error}</source>
             <translation>Impossible d'ajouter la colonne {column} :
 {error}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="647" />
+            <location filename="../browser.py" line="703" />
             <source>Column {column} added to {table}</source>
             <translation>Colonne {column} ajoutée à {table}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="656" />
+            <location filename="../browser.py" line="712" />
             <source>Delete the column {column} of {table}?
 Its values will be lost.</source>
             <translation>Supprimer la colonne {column} de {table} ?
 Ses valeurs seront perdues.</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="664" />
+            <location filename="../browser.py" line="720" />
             <source>Cannot delete the column {column}:
 {error}</source>
             <translation>Impossible de supprimer la colonne {column} :
 {error}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="691" />
+            <location filename="../browser.py" line="747" />
             <source>These tables exist and will be replaced:
 {tables}</source>
             <translation>Ces tables existent et seront remplacées :
 {tables}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="704" />
+            <location filename="../browser.py" line="760" />
             <source>Cannot open the layer {layer}</source>
             <translation>Impossible d'ouvrir la couche {layer}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="712" />
+            <location filename="../browser.py" line="768" />
             <source>Import into {name} failed: {error}</source>
             <translation>L'import dans {name} a échoué : {error}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="714" />
+            <location filename="../browser.py" line="770" />
             <source>{count} layer(s) imported into {name}: {tables}</source>
             <translation>{count} couche(s) importée(s) dans {name} : {tables}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="719" />
+            <location filename="../browser.py" line="775" />
             <source>Importing {count} layer(s) into {name}</source>
             <translation>Import de {count} couche(s) dans {name}</translation>
         </message>
         <message>
-            <location filename="../browser.py" line="808" />
+            <location filename="../browser.py" line="894" />
             <source>No vector layer in {files}</source>
             <translation>Aucune couche vecteur dans {files}</translation>
         </message>
