@@ -297,9 +297,9 @@ def create_table(path, table, geometry_type, crs_wkt, fields, user=DEFAULT_USER,
     ds = None
     return created
 
-
-BATCH = 50000  # objects written by transaction, when a layer is exported
-
+# objects written by transaction, when a layer is exported
+# 50 000 is hudge but a good balance to avoid multiple writes on disk
+BATCH = 50000
 # The OGR type of the fields of QGIS, by the name of their type (QVariant)
 _FIELD_TYPES = {"int": ogr.OFTInteger, "uint": ogr.OFTInteger64, "qlonglong": ogr.OFTInteger64,
                 "qulonglong": ogr.OFTInteger64, "double": ogr.OFTReal, "bool": ogr.OFTInteger,
@@ -533,33 +533,79 @@ def _qvariant_name(type_id):
 
 def _set_geometry_type(ds, table, column, layer, multi, feedback=None):
     """
-    The type of the geometry column of a table filled by export_layer: the
-    one of the layer, Multi if the layer held Multi geometries (multi: their
-    number, or None to count them in the table).
+    The type of the geometry column of a table filled by export_layer, from
+    the geometries written in it, not from the type that the layer gives (a
+    polygon layer may hold lines): the type of its geometries when they are
+    of one kind (POLYGON, or MULTIPOLYGON when some are Multi or the layer is
+    Multi), else the column stays GEOMETRY. A table without geometry gets the
+    type of the layer. multi: the number of Multi geometries, or None to count
+    them in the table.
     """
-    if multi is None:
-        multi = _count(ds, f"SELECT COUNT(*) FROM {_quote(table)} WHERE ST_GeometryType({_quote(column)}) "
-                           f"LIKE 'MULTI%'")
-    srid = ds.GetLayerByName(table).GetSpatialRef()
-    code = 0
-    if srid is not None:
-        srid.AutoIdentifyEPSG()
-        code = int(srid.GetAuthorityCode(None) or 0)
+    quoted_table, quoted_column = _quote(table), _quote(column)
+    kinds = _rows(ds, f"SELECT DISTINCT ST_GeometryType({quoted_column}), ST_CoordDim({quoted_column}) "
+                      f"FROM {quoted_table} WHERE {quoted_column} IS NOT NULL")
+    # ST_GeometryType gives POLYGON, POLYGONZ, MULTIPOLYGONZM...: the dimension comes from ST_CoordDim
+    types = {re.sub(r"(ZM|Z|M)$", "", str(kind).upper().replace(" ", ""))
+             if re.match(r"^(MULTI)?(POINT|LINESTRING|POLYGON)(ZM|Z|M)$", str(kind).upper().replace(" ", ""))
+             else str(kind).upper() for kind, _ in kinds}
+    dimensions = {int(dimension or 2) for _, dimension in kinds}
     single_layer = not QgsWkbTypes.isMultiType(layer.wkbType())
-    name = _h2_geometry_type(layer.wkbType(), multi > 0 or not single_layer)
+    flat_types = {"POINT": QgsWkbTypes.Point, "LINESTRING": QgsWkbTypes.LineString, "POLYGON": QgsWkbTypes.Polygon}
+    if not types:
+        wkb_type, has_multi = layer.wkbType(), not single_layer
+    else:
+        bases = {t[len("MULTI"):] if t.startswith("MULTI") else t for t in types}
+        base = next(iter(bases))
+        if len(bases) > 1 or base not in flat_types or len(dimensions) > 1:
+            if feedback is not None and hasattr(feedback, "pushInfo"):
+                feedback.pushInfo(tr("{layer}: geometries of several types ({types}): the column {column} of "
+                                     "the table {table} stays GEOMETRY").format(
+                    layer=layer.name(), types=", ".join(sorted(types)), column=column, table=table))
+            return
+        wkb_type = flat_types[base]
+        dimension = next(iter(dimensions))
+        if dimension == 4 or (dimension == 3 and not (QgsWkbTypes.hasM(layer.wkbType())
+                                                      and not QgsWkbTypes.hasZ(layer.wkbType()))):
+            wkb_type = QgsWkbTypes.addZ(wkb_type)
+        if dimension == 4 or (dimension == 3 and QgsWkbTypes.hasM(layer.wkbType())
+                              and not QgsWkbTypes.hasZ(layer.wkbType())):
+            wkb_type = QgsWkbTypes.addM(wkb_type)
+        has_multi = not single_layer or any(t.startswith("MULTI") for t in types)
+    name = _h2_geometry_type(wkb_type, has_multi)
     if name is None:
         return
-    quoted_table, quoted_column = _quote(table), _quote(column)
     if name.startswith("MULTI"):
         # single geometries in a Multi column: made Multi
         _execute(ds, f"UPDATE {quoted_table} SET {quoted_column} = ST_Multi({quoted_column}) "
                      f"WHERE {quoted_column} IS NOT NULL AND ST_GeometryType({quoted_column}) NOT LIKE 'MULTI%'")
-        if multi and single_layer and feedback is not None and hasattr(feedback, "pushInfo"):
-            feedback.pushInfo(tr("{layer}: {count} Multi geometries in a {type} layer: the table {table} "
-                                 "is Multi, to hold them").format(
-                layer=layer.name(), count=multi, type=QgsWkbTypes.displayString(layer.wkbType()), table=table))
+        if single_layer and types and feedback is not None and hasattr(feedback, "pushInfo"):
+            if multi is None:
+                multi = _count(ds, f"SELECT COUNT(*) FROM {quoted_table} WHERE ST_GeometryType({quoted_column}) "
+                                   f"LIKE 'MULTI%'")
+            if multi:
+                feedback.pushInfo(tr("{layer}: {count} Multi geometries in a {type} layer: the table {table} "
+                                     "is Multi, to hold them").format(
+                    layer=layer.name(), count=multi, type=QgsWkbTypes.displayString(layer.wkbType()), table=table))
+    srs = ds.GetLayerByName(table).GetSpatialRef()
+    code = 0
+    if srs is not None:
+        srs.AutoIdentifyEPSG()
+        code = int(srs.GetAuthorityCode(None) or 0)
     type_sql = f"GEOMETRY({name}, {code})" if code else f"GEOMETRY({name})"
     _execute(ds, f"ALTER TABLE {quoted_table} ALTER COLUMN {quoted_column} SET DATA TYPE {type_sql}")
+
+
+def _rows(ds, sql):
+    """The rows of a query, as tuples."""
+    with _Errors() as errors:
+        result = ds.ExecuteSQL(sql)
+        if result is None:
+            raise H2GISError(errors.text())
+    try:
+        count = result.GetLayerDefn().GetFieldCount()
+        return [tuple(feature.GetField(i) for i in range(count)) for feature in result]
+    finally:
+        ds.ReleaseResultSet(result)
 
 
 def _count(ds, sql):

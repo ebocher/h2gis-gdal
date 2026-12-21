@@ -75,7 +75,7 @@
         </message>
         <message>
             <location filename="../browser.py" line="317" />
-            <location filename="../core.py" line="829" />
+            <location filename="../core.py" line="875" />
             <location filename="../new_layer_dialog.py" line="135" />
             <location filename="../processing_provider.py" line="64" />
             <source>User</source>
@@ -479,99 +479,104 @@ Ses valeurs seront perdues.</translation>
             <translation>Annulé</translation>
         </message>
         <message>
-            <location filename="../core.py" line="558" />
+            <location filename="../core.py" line="561" />
+            <source>{layer}: geometries of several types ({types}): the column {column} of the table {table} stays GEOMETRY</source>
+            <translation>{layer} : géométries de plusieurs types ({types}) : la colonne {column} de la table {table} reste GEOMETRY</translation>
+        </message>
+        <message>
+            <location filename="../core.py" line="586" />
             <source>{layer}: {count} Multi geometries in a {type} layer: the table {table} is Multi, to hold them</source>
             <translation>{layer} : {count} géométries Multi dans une couche {type} : la table {table} est Multi pour pouvoir les contenir</translation>
         </message>
         <message>
-            <location filename="../core.py" line="664" />
+            <location filename="../core.py" line="710" />
             <source>No SQL statement</source>
             <translation>Pas d'instruction SQL</translation>
         </message>
         <message>
-            <location filename="../core.py" line="804" />
+            <location filename="../core.py" line="850" />
             <source>File</source>
             <translation>Fichier</translation>
         </message>
         <message>
-            <location filename="../core.py" line="810" />
+            <location filename="../core.py" line="856" />
             <source>Size</source>
             <translation>Taille</translation>
         </message>
         <message>
-            <location filename="../core.py" line="813" />
+            <location filename="../core.py" line="859" />
             <source>Modified</source>
             <translation>Modifié</translation>
         </message>
         <message>
-            <location filename="../core.py" line="820" />
+            <location filename="../core.py" line="866" />
             <source>Created</source>
             <translation>Créé</translation>
         </message>
         <message>
-            <location filename="../core.py" line="822" />
+            <location filename="../core.py" line="868" />
             <source>Storage format</source>
             <translation>Format de stockage</translation>
         </message>
         <message>
-            <location filename="../core.py" line="825" />
+            <location filename="../core.py" line="871" />
             <source>Writable</source>
             <translation>Modifiable</translation>
         </message>
         <message>
-            <location filename="../core.py" line="825" />
+            <location filename="../core.py" line="871" />
             <source>yes</source>
             <translation>oui</translation>
         </message>
         <message>
-            <location filename="../core.py" line="825" />
+            <location filename="../core.py" line="871" />
             <source>no (read-only file)</source>
             <translation>non (fichier en lecture seule)</translation>
         </message>
         <message>
-            <location filename="../core.py" line="827" />
+            <location filename="../core.py" line="873" />
             <source>Status</source>
             <translation>État</translation>
         </message>
         <message>
-            <location filename="../core.py" line="827" />
+            <location filename="../core.py" line="873" />
             <source>file not found</source>
             <translation>fichier introuvable</translation>
         </message>
         <message>
-            <location filename="../core.py" line="831" />
+            <location filename="../core.py" line="877" />
             <source>H2 version</source>
             <translation>Version de H2</translation>
         </message>
         <message>
-            <location filename="../core.py" line="831" />
+            <location filename="../core.py" line="877" />
             <source>H2GIS version</source>
             <translation>Version de H2GIS</translation>
         </message>
         <message>
-            <location filename="../core.py" line="839" />
+            <location filename="../core.py" line="885" />
             <source>Tables</source>
             <translation>Tables</translation>
         </message>
         <message>
-            <location filename="../core.py" line="839" />
+            <location filename="../core.py" line="885" />
             <source>{count} ({spatial} with geometry)</source>
             <translation>{count} ({spatial} avec géométrie)</translation>
         </message>
         <message>
-            <location filename="../core.py" line="841" />
+            <location filename="../core.py" line="887" />
             <location filename="../new_layer_dialog.py" line="76" />
             <location filename="../sql_dialog.py" line="456" />
             <source>Database</source>
             <translation>Base de données</translation>
         </message>
         <message>
-            <location filename="../core.py" line="841" />
+            <location filename="../core.py" line="887" />
             <source>cannot be opened: {error}</source>
             <translation>impossible à ouvrir : {error}</translation>
         </message>
         <message>
-            <location filename="../core.py" line="965" />
+            <location filename="../core.py" line="1011" />
             <source>Cannot save the password in the authentication database of QGIS</source>
             <translation>Impossible d'enregistrer le mot de passe dans la base d'authentification de QGIS</translation>
         </message>
